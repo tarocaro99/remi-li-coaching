@@ -40,10 +40,11 @@ export const AppSidebar = {
 <a href="3-cal.html?sel=tanvi" style="display:block;font-size:14px;font-weight:600;margin-top:2px;text-decoration:none">Tanvi Kulkarni</a>
 </div>
 <div style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:10px">
-<div class="glass" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px">
-<img src="assets/remi.jpg" alt="Remi Li" width="36" height="36" data-layer="remi photo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none">
+<!-- Remi's card: opens the design system (0-design-system.html) -->
+<a href="0-design-system.html" :aria-current="active === 'ds' ? 'page' : null" aria-label="Remi Li, Pro plan. Open the design system" title="Design system" class="glass" data-layer="remi card" :style="active === 'ds' ? 'box-shadow:0 0 0 2px #2F3D2E' : ''" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;text-decoration:none;color:inherit">
+<img src="assets/remi.jpg" alt="" width="36" height="36" data-layer="remi photo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none">
 <span style="display:flex;flex-direction:column;flex:1"><span style="font-size:13px;font-weight:600">Remi Li</span><span style="font-size:13px;color:#5E6B58">Pro plan</span></span>
-</div>
+</a>
 <span data-layer="uare ai credit" style="display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#5E6B58">Powered by<svg data-layer="uare ai logo" role="img" aria-label="Uare.ai" width="84" height="18" viewBox="0 0 172 36"><g fill="#141414"><circle cx="18" cy="18" r="18" /><rect x="40" y="0" width="58" height="36" rx="18" /><circle cx="120" cy="18" r="18" /><rect x="142" y="0" width="30" height="36" rx="15" /></g><g fill="#FFFFFF" font-family="'Prata',Georgia,serif" text-anchor="middle"><text x="18" y="24.5" font-size="19" font-style="italic">u</text><text x="69" y="24" font-size="17">are</text><circle cx="120" cy="18" r="3.2" /><text x="157" y="24" font-size="17">ai</text></g></svg></span>
 </div>
 </aside>`,

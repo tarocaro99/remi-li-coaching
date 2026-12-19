@@ -28,7 +28,7 @@ Files are numbered in flow order and named after the screens.
 
 | Screen | Page | Code | What it covers |
 | --- | --- | --- | --- |
-| design system | `0-design-system.html` | `js/screens/0-design-system.js` | Colours, type, buttons, chips, surfaces, icons, avatars, progress, motion and the sidebar, all rendered from the real styles |
+| design system | `0-design-system.html` | `js/screens/0-design-system.js` | Colour palette with hex codes and the fonts used. Opens from Remi's card at the bottom of the sidebar |
 | crm #1 | `1-crm.html` | `js/screens/1-crm.js` | Client list with every CRM field, filters, search, client preview, nudges, add client, notifications |
 | crm profile #1.1 | `1.1-crm-profile.html` | `js/screens/1.1-crm-profile.js` | Full profile for each of the 10 clients: goal and progress, sessions, quests, notes, follow-up, timeline |
 | comm #2 | `2-comm.html` | `js/screens/2-comm.js` | Community home: announcements with "seen by", quest drop, channels |
