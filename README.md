@@ -1,6 +1,6 @@
 # Remi Li Coaching on Uare.ai
 
-A clickable prototype of the three tabs an independent coach would use every day on Uare.ai: **clients (CRM)**, **community** and **calendar**, plus their subpages. The coach is Remi Li, who runs "Off-Clock Club", a practice that helps drained professionals build a life outside work.
+A clickable prototype of the three tabs an independent coach would use every day on Uare.ai: **clients (CRM)**, **community** and **calendar**, plus their subpages. The coach is Remi Li, who helps drained professionals build a life outside work, and runs a member community called the Off-Clock Club.
 
 **Live prototype:** https://tarocaro99.github.io/remi-li-coaching/
 
@@ -73,6 +73,3 @@ Any starting state can be set from the address bar, which is handy for showing o
 - **Sessions are connected.** A calendar event opens a brief before the session and a wrap-up after, and both land on the client's record.
 - **The assistant drafts, Remi decides.** It writes in Remi's voice, and nothing sends until she approves it.
 
-## Publish on GitHub Pages
-
-Push this folder to a GitHub repository, then go to **Settings → Pages**, choose **Deploy from a branch**, pick `main` and `/ (root)`. The site will be live at `https://<username>.github.io/<repo>/`.
