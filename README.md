@@ -2,6 +2,8 @@
 
 A clickable prototype of the three tabs an independent coach would use every day on Uare.ai: **clients (CRM)**, **community** and **calendar**, plus their subpages. The coach is Remi Li, who runs "Off-Clock Club", a practice that helps drained professionals build a life outside work.
 
+**Live prototype:** https://tarocaro99.github.io/remi-li-coaching/
+
 Built for desktop. The layout fills any window from 1180 × 680 up to large monitors, where the content stays centred at a readable width. Every page scrolls vertically when its content is taller than the window.
 
 ## Run it
