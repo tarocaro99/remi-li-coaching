@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comm #2 | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="screen">
+<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<!-- sidebar (js/components/sidebar.js) -->
+<app-sidebar active="comm"></app-sidebar>
+<main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+
+<!-- comm #2: header -->
+<header style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:26px 32px 14px;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 class="h" style="margin:0;font-size:34px;line-height:1.1">Off-Clock Club</h1>
+<span class="sub" style="font-size:15px;color:#5E6B58">Cohort 4, week 3 of 6</span>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<label class="glass" style="display:flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;width:280px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.magnifyingGlass" tint="#F4B9CA" front="#5E6B58" /></svg>
+<input aria-label="Search the club" placeholder="Search posts and members" @input="onQ" style="border:0;outline:0;background:transparent;font-size:14px;flex:1;min-width:0">
+</label>
+<!-- comm #2: post-comm -->
+<button @click="openCompose" class="btn btn-ink lg" data-layer="post-comm">New announcement</button>
+</div>
+</header>
+
+<div class="scroll" style="position:relative;flex:1;min-height:0;padding:6px 32px 96px">
+<div style="display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:18px;align-items:start">
+
+<!-- left column -->
+<div style="display:flex;flex-direction:column;gap:14px">
+<!-- comm #2: channels card -->
+<section class="card in" data-layer="channels card" style="padding:14px 10px;display:flex;flex-direction:column;gap:4px">
+<h2 class="h" style="margin:0 0 6px 8px;font-size:17px">Channels</h2>
+<template v-for="(c, c_i) in channels" :key="c_i">
+<template v-if="c.isPage"><a href="2.1-comm-channel.html" class="row" :aria-label="`Open ${c.name}`" :style="`display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:${c.fw}`"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="c" :tint="c.tint" front="#2F3D2E" /></svg>
+<span style="flex:1;min-width:0">{{c.name}}</span>
+<span class="chip num" :style="`display:${c.chipD};background:#E8F0DD;color:#3F5A2A;font-weight:700;padding:2px 8px`">{{c.n}}</span>
+</a></template>
+<template v-if="c.isFilter"><button @click="c.pick" class="row" :aria-pressed="c.on" :aria-label="`Show ${c.name} posts`" :style="`all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;font-size:14px;font-weight:${c.fw};background:${c.bg}`"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="c" :tint="c.tint" front="#2F3D2E" /></svg>
+<span style="flex:1;min-width:0">{{c.name}}</span>
+<span class="chip num" :style="`display:${c.chipD};background:#E8F0DD;color:#3F5A2A;font-weight:700;padding:2px 8px`">{{c.n}}</span>
+</button></template>
+</template>
+</section>
+<!-- comm #2: members online -->
+<section class="card in" data-layer="members online" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation-delay:.08s">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#8FAE6B"></span><h2 class="h" style="margin:0;font-size:16px">Members online</h2></div>
+<div style="display:flex;align-items:center">
+<template v-for="(m, m_i) in online" :key="m_i">
+<a :href="m.href" :aria-label="m.name" :title="m.name" :tabindex="m.ti" :style="`pointer-events:${m.pe};width:30px;height:30px;margin-right:-6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-decoration:none;background:${m.av};box-shadow:0 0 0 2px #FFFFFF;background-image:${m.ph};background-size:cover;background-position:center`">{{m.ini}}</a>
+</template>
+<span class="chip num" style="margin-left:14px;font-weight:600">+12</span>
+</div>
+</section>
+</div>
+
+<!-- center column -->
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<template v-if="composeOpen">
+<!-- comm #2: announcement composer -->
+<section class="card pop" data-layer="announcement composer" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span class="h" style="font-size:17px">New announcement</span>
+<button @click="closeCompose" aria-label="Close composer" class="btn btn-soft" style="padding:6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path :d="I.x.f" fill="#2F3D2E" /></svg></button>
+</div>
+<textarea aria-label="Announcement text" autofocus rows="3" placeholder="Share an update with the whole club..." @input="onDraft" style="resize:none;border:1px solid #E1E8DA;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;outline:0;background:#FFFFFF"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<span style="font-size:13px;color:#5E6B58">Goes to all 18 members</span>
+<button @click="postAnn" class="btn btn-ink lg" data-layer="post-comm">Post announcement</button>
+</div>
+</section>
+</template>
+
+<!-- comm #2: quest drop card -->
+<section class="card in" data-layer="quest drop card" style="padding:18px 20px;display:flex;align-items:center;gap:20px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+<span class="sub" style="font-size:14px;font-weight:600;color:#4F6B35">This week’s quest drop</span>
+<h2 class="hand" style="margin:0;font-size:25px">Take the long way home</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#2F3D2E;max-width:440px">On the way home today, take a detour of at least ten minutes and leave your phone in your bag. Post one thing you noticed in #quest-board.</p>
+<div style="margin-top:4px"><!-- comm #2: join-comm -->
+<button @click="joinQuest" :aria-pressed="joinAria" class="btn btn-matcha lg" data-layer="join-comm"><span :class="joinCls" style="display:inline-flex">{{joinLabel}}</span></button></div>
+</div>
+<svg aria-hidden="true" width="104" height="104" viewBox="0 0 44 44" class="qring" style="flex:none"><circle cx="22" cy="22" r="18" fill="none" stroke="#E6EDE0" stroke-width="4" /><circle class="ring v" cx="22" cy="22" r="18" fill="none" stroke="#8FAE6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" :stroke-dashoffset="ringOff" transform="rotate(-90 22 22)" /><text x="22" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#2F3D2E" font-family="Hanken Grotesk">{{questCount}}</text><text x="22" y="29.5" text-anchor="middle" font-size="5.2" fill="#5E6B58" font-family="Hanken Grotesk">of 18 in</text></svg>
+</section>
+
+<!-- feed -->
+<template v-for="(a, a_i) in newAnns" :key="a_i">
+<!-- comm #2: announcement post -->
+<article class="card in" data-layer="announcement post" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px;">
+<div style="display:flex;align-items:center;gap:10px"><img src="assets/remi.jpg" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;flex:1"><span style="font-weight:600;font-size:15px">Remi Li</span><span style="font-size:13px;color:#5E6B58">Just now</span></span><span class="chip" style="background:#FBECEF;font-weight:600">#announcements</span></div>
+<p style="margin:0;font-size:14px;line-height:1.55;white-space:pre-line">{{a.text}}</p>
+<span style="font-size:13px;color:#5E6B58">Sent to 18 members</span>
+</article>
+</template>
+
+<!-- comm #2: pinned announcement -->
+<article class="card in" data-layer="pinned announcement" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;align-items:center;gap:10px"><img src="assets/remi.jpg" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none"><span style="display:flex;flex-direction:column;flex:1"><span style="font-weight:600;font-size:15px">Remi Li</span><span style="font-size:13px;color:#5E6B58">Tuesday</span></span><span class="chip" style="background:#FBECEF;color:#8A2C4D;font-weight:600">Pinned</span></div>
+<p style="margin:0;font-size:14px;line-height:1.55">Halfway through cohort 4! This week’s drop is a small one: the long way home. Also, The Big Detour (Feb 6 to 8) opens to the club before anyone else. Reply here by Friday if you want a spot.</p>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span class="num" style="font-size:13px;color:#5E6B58">Seen by 16 of 18</span>
+<span style="display:flex;align-items:center"><template v-for="(m, m_i) in seen" :key="m_i"><span :style="`width:22px;height:22px;margin-right:-5px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:${m.av};box-shadow:0 0 0 2px #FFFFFF;background-image:${m.ph};background-size:cover;background-position:center`">{{m.ini}}</span></template></span>
+</div>
+</article>
+
+<template v-if="hasCh"><div style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px"><span style="font-size:14px;font-weight:600">Posts in {{chName}}</span><button @click="clearCh" class="btn btn-soft" style="padding:6px 12px;font-size:13px">Show all posts</button></div></template>
+<template v-for="(p, p_i) in posts" :key="p_i">
+<!-- comm #2: member post -->
+<article class="card in" data-layer="member post" :style="`padding:16px 18px;display:flex;flex-direction:column;gap:10px;animation-delay:${p.delay}`">
+<div style="display:flex;align-items:center;gap:10px">
+<a :href="p.href" :aria-label="p.name" :tabindex="p.ti" :style="`pointer-events:${p.pe};display:${p.linkD};width:36px;height:36px;flex:none;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-decoration:none;background:${p.av};background-image:${p.ph};background-size:cover;background-position:center`">{{p.ini}}</a>
+<span :style="`display:${p.anonD};width:36px;height:36px;flex:none;border-radius:50%;align-items:center;justify-content:center;background:#F2F5EE`"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 256 256"><frost-icon :ic="I.maskHappy" tint="#BBD3A0" front="#2F3D2E" /></svg></span>
+<span style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-weight:600;font-size:15px">{{p.name}}</span><span style="font-size:13px;color:#5E6B58">{{p.time}}</span></span>
+<span class="chip" :style="`font-weight:600;background:${p.chipBg}`">{{p.channel}}</span>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.55">{{p.text}}</p>
+<div style="display:flex;align-items:center;gap:8px">
+<template v-for="(r, r_i) in p.reacts" :key="r_i">
+<button @click="r.toggle" :aria-pressed="r.aria" :aria-label="r.label" class="btn" :style="`padding:5px 11px;font-size:13px;border:1px solid ${r.bd};background:${r.bg};color:#2F3D2E`"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="r" :tint="r.tint" front="#2F3D2E" /></svg><span :class="`num ${r.cls}`" style="display:inline-block">{{r.n}}</span></button>
+</template>
+<a href="2.1-comm-channel.html" class="btn btn-soft" style="padding:5px 11px;font-size:13px;margin-left:auto">{{p.replies}} replies</a>
+</div>
+</article>
+</template>
+<template v-if="noPosts">
+<div class="card" style="padding:22px;text-align:center;color:#5E6B58;font-size:14px">{{emptyText}}</div>
+</template>
+</div>
+
+<!-- right column -->
+<div style="display:flex;flex-direction:column;gap:14px">
+<!-- comm #2: this week card -->
+<section class="card in" data-layer="this week card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2 class="h" style="margin:0;font-size:17px">This week</h2>
+<div style="display:flex;align-items:center;gap:14px"><svg aria-hidden="true" width="64" height="64" viewBox="0 0 44 44" style="flex:none"><circle cx="22" cy="22" r="18" fill="none" stroke="#E6EDE0" stroke-width="4" /><circle class="ring" cx="22" cy="22" r="18" fill="none" stroke="#8FAE6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="31.6" transform="rotate(-90 22 22)" /><text x="22" y="25.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2F3D2E" font-family="Hanken Grotesk">72%</text></svg><div style="display:flex;flex-direction:column;gap:2px"><span class="num h" style="font-size:24px;line-height:1.1">13 of 18</span><span style="font-size:13px;color:#5E6B58">checked in</span></div></div>
+<div style="display:flex;flex-direction:column;border-top:1px solid rgba(47,61,46,.08)">
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(47,61,46,.06)"><span style="color:#5E6B58">Posts</span><b class="num">24</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span style="color:#5E6B58">Wins shared</span><b class="num">9</b></div>
+</div>
+</section>
+
+<!-- comm #2: private check-ins -->
+<section class="card in" data-layer="private check-ins" style="padding:16px;display:flex;flex-direction:column;gap:10px;animation-delay:.06s">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="h" style="margin:0;font-size:16px">Private check-ins</h2><span style="font-size:13px;color:#5E6B58">Only you</span></div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid rgba(47,61,46,.08)">
+<span style="font-size:14px;font-weight:600">Tanvi</span>
+<span style="font-size:14px;line-height:1.4">Energy 2 of 5, skipped the quest</span>
+<a href="3-cal.html" style="font-size:13px;font-weight:600;color:#4F6B35">In today’s session brief</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;padding:10px 0 0;border-top:1px solid rgba(47,61,46,.08)">
+<span style="font-size:14px;font-weight:600">Dana</span>
+<span style="font-size:14px;line-height:1.4">Childcare fell through again, no evening off this week</span>
+</div>
+</section>
+
+<!-- comm #2: upcoming card -->
+<section class="card in" data-layer="upcoming card" style="padding:16px;display:flex;flex-direction:column;gap:10px;animation-delay:.12s">
+<h2 class="h" style="margin:0;font-size:17px">Upcoming</h2>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">The Big Detour</span><span style="font-size:13px;color:#5E6B58">Feb 6 to 8, Wimberley</span></span><span class="num" style="font-size:13px;color:#5E6B58">9 of 12 spots</span></div>
+</section>
+</div>
+
+</div>
+</div>
+
+<!-- assistant button, panel and toast (js/components/assistant.js) -->
+<ai-assistant :ai="ai" :I="I"></ai-assistant>
+</main>
+</div>
+</script>
+<script type="module" src="js/screens/2-comm.js"></script>
+</body>
+</html>

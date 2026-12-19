@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>design system | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+<style>
+/* page layout only; every component below uses the real classes from css/app.css */
+html,body{height:auto;overflow:auto}
+body{background:#F6F7F4 url(assets/app-marble.jpg) center/cover fixed;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif}
+#ds{max-width:1240px;margin:0 auto;padding:48px 32px 96px}
+.ds-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 36px}
+.ds-section{margin-top:28px;padding:26px}
+.ds-section>h2{margin:0 0 4px;font-size:22px}
+.ds-section>p{margin:0 0 20px;font-size:14px;color:#5E6B58;max-width:70ch}
+.ds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ds-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.ds-label{font-size:13px;color:#5E6B58}
+.ds-swatch{display:flex;flex-direction:column;gap:6px}
+.ds-swatch i{display:block;height:64px;border-radius:14px;border:1px solid rgba(47,61,46,.08)}
+.ds-type{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid #E1E8DA}
+.ds-type:first-of-type{border-top:0}
+.ds-icon{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;font-size:13px;color:#5E6B58;text-align:center}
+.ds-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background-size:cover;background-position:center}
+.ds-stage{position:relative;height:1024px;overflow:hidden;border-radius:18px;border:1px solid rgba(47,61,46,.08);display:flex}
+</style>
+</head>
+<body>
+<div id="ds"></div>
+
+<script type="text/x-template" id="screen">
+<header>
+<h1 class="h" style="margin:0;font-size:40px">Design system</h1>
+<span class="sub" style="font-size:15px;color:#5E6B58">Remi Li Coaching on Uare.ai. Colours, type and components used across all six screens.</span>
+<nav class="ds-nav" aria-label="Sections">
+<a class="btn btn-soft" href="#colours">Colours</a><a class="btn btn-soft" href="#type">Type</a><a class="btn btn-soft" href="#buttons">Buttons</a>
+<a class="btn btn-soft" href="#chips">Chips</a><a class="btn btn-soft" href="#surfaces">Surfaces</a><a class="btn btn-soft" href="#icons">Icons</a>
+<a class="btn btn-soft" href="#avatars">Avatars</a><a class="btn btn-soft" href="#progress">Progress</a><a class="btn btn-soft" href="#motion">Motion</a>
+<a class="btn btn-soft" href="#sidebar">Sidebar</a><a class="btn btn-ink lg" href="1-crm.html">Open the prototype</a>
+</nav>
+</header>
+
+<!-- design system: colours -->
+<section class="card ds-section" id="colours">
+<h2 class="h">Colours</h2>
+<p>Matcha and baby pink lead, with sky blue and pond as quiet supporting tints. Pastels are only ever tints and fills; text stays in ink or grey for contrast. No yellow, no orange.</p>
+<template v-for="g in colors" :key="g.group">
+<span class="h" style="display:block;font-size:15px;margin:18px 0 10px">{{ g.group }}</span>
+<div class="ds-grid">
+<div class="ds-swatch" v-for="c in g.items" :key="c[1]"><i :style="{ background: c[1] }"></i><span style="font-size:14px;font-weight:600">{{ c[0] }} <span class="num" style="color:#5E6B58;font-weight:500">{{ c[1] }}</span></span><span class="ds-label">{{ c[2] }}</span></div>
+</div>
+</template>
+</section>
+
+<!-- design system: type -->
+<section class="card ds-section" id="type">
+<h2 class="h">Type</h2>
+<p>Hanken Grotesk carries the interface. Averia Serif Libre is only for page titles, and Shantell Sans only for the logo, quest names and goals, where Remi's handwriting should show. Nothing goes below 13px.</p>
+<div class="ds-type" v-for="t in type" :key="t.name">
+<span><span style="display:block;font-size:14px;font-weight:600">{{ t.name }}</span><span class="ds-label">{{ t.spec }}</span></span>
+<component :is="t.tag" :class="t.cls" :style="t.style" style="margin:0">{{ t.text }}</component>
+</div>
+</section>
+
+<!-- design system: buttons -->
+<section class="card ds-section" id="buttons">
+<h2 class="h">Buttons</h2>
+<p>One main button per card. Ink is the primary action, matcha confirms or sends, soft frosted glass is everything secondary. Buttons press down slightly when clicked; there is no hover shimmer. CTA layers are named with dashes (book-cal, post-comm, nudge-crm).</p>
+<div class="ds-row">
+<button class="btn btn-ink lg">Book a session</button>
+<button class="btn btn-matcha lg">Send nudge</button>
+<button class="btn btn-soft">Open brief</button>
+<button class="btn btn-soft" style="padding:9px" aria-label="Notifications"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256"><frost-icon :ic="I.bell" tint="#F4B9CA" front="#2F3D2E"/></svg></button>
+<button class="btn btn-ink lg" style="padding:7px 14px;font-size:13px">Small</button>
+<button class="btn btn-ink lg" disabled style="opacity:.45;cursor:not-allowed">Continue</button>
+</div>
+<div class="ds-row" style="margin-top:16px">
+<span class="ds-label" style="width:100%">Assistant button (bottom right of every screen)</span>
+<div style="position:relative;width:56px;height:56px"><button class="btn btn-ink lg fab" style="right:0;bottom:0" aria-label="Chat with your assistant"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 256 256"><path :d="I.chatCircleDots.f" fill="#FFFFFF"/></svg></button></div>
+</div>
+</section>
+
+<!-- design system: chips -->
+<section class="card ds-section" id="chips">
+<h2 class="h">Chips and status</h2>
+<p>Status uses one tint per meaning, with darker text of the same family. Filters are soft buttons with a count; the selected one turns ink.</p>
+<div class="ds-row">
+<span class="chip" v-for="s in statuses" :key="s[0]" :style="{ background: s[1], color: s[2], fontWeight: 600 }">{{ s[0] }}</span>
+</div>
+<div class="ds-row" style="margin-top:16px">
+<button class="btn" style="background:#2F3D2E;color:#FFFFFF;padding:6px 12px;font-size:13px">All <span class="num" style="opacity:.7">10</span></button>
+<button class="btn btn-soft" style="padding:6px 12px;font-size:13px">Needs a nudge <span class="num" style="color:#5E6B58">2</span></button>
+<button class="btn btn-soft" style="padding:6px 12px;font-size:13px">Active <span class="num" style="color:#5E6B58">4</span></button>
+<span class="chip">#after-bedtime</span>
+<span class="chip" style="background:#EEF3FC">Only you and Remi</span>
+</div>
+</section>
+
+<!-- design system: surfaces -->
+<section class="card ds-section" id="surfaces">
+<h2 class="h">Surfaces</h2>
+<p>Frosted glass with a fine grain, one glass layer per region. Anything nested inside a card becomes a flat well with a hairline border, never a second glass card.</p>
+<div class="ds-grid">
+<div class="card" style="padding:18px;min-height:120px"><span class="h" style="font-size:17px">card</span><p class="ds-label">Main regions: tables, panels, profile sections. 22px corners, 30px blur, inner highlight and soft shadow.</p></div>
+<div class="glass" style="padding:18px;border-radius:16px;min-height:120px"><span class="h" style="font-size:17px">glass</span><p class="ds-label">Smaller floating pieces: search, assistant panel, toasts, sidebar cards. 16px blur.</p></div>
+<div class="card" style="padding:18px;min-height:120px"><span class="h" style="font-size:17px">nested well</span><div class="card" style="padding:12px;margin-top:10px"><span class="ds-label">A card inside a card turns flat automatically.</span></div></div>
+</div>
+</section>
+
+<!-- design system: icons -->
+<section class="card ds-section" id="icons">
+<h2 class="h">Icons</h2>
+<p>Phosphor shapes in a frosted-glass style: a dark gradient part sits behind a pale frosted face with a white rim. Icons appear only in navigation, channels, search and reactions, never on labels or cards. Use &lt;frost-icon :ic="I.name" tint="..." front="..."/&gt; inside an svg.</p>
+<div class="ds-row" style="gap:10px">
+<div class="ds-icon" v-for="t in tints" :key="t[0]"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 256 256"><frost-icon :ic="I.heart" :tint="t[1]" front="#2F3D2E"/></svg>{{ t[0] }}</div>
+<div class="ds-icon"><span style="width:44px;height:44px;border-radius:12px;background:#2F3D2E;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 256 256"><frost-icon :ic="I.heart" tint="rgba(255,255,255,.3)" front="#FFFFFF"/></svg></span>On ink</div>
+</div>
+<div class="ds-row" style="gap:6px;margin-top:18px">
+<div class="ds-icon" v-for="(n, i) in iconNames" :key="n"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 256 256"><frost-icon :ic="I[n]" :tint="tints[i % 4][1]" front="#2F3D2E"/></svg>{{ n }}</div>
+</div>
+</section>
+
+<!-- design system: avatars -->
+<section class="card ds-section" id="avatars">
+<h2 class="h">Avatars</h2>
+<p>Client photos where we have them; otherwise initials on a solid pastel tint. Anonymous posts get a plain pond tint with no initials. Every client avatar links to that client's profile.</p>
+<div class="ds-row">
+<span v-for="p in people" :key="p.name" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
+<span class="ds-avatar" :style="p.photo ? { backgroundImage: 'url(assets/p/' + p.photo + '.jpg)' } : { background: p.bg }">{{ p.photo ? '' : p.ini }}</span>{{ p.name }}</span>
+</div>
+</section>
+
+<!-- design system: progress -->
+<section class="card ds-section" id="progress">
+<h2 class="h">Progress</h2>
+<p>Rings for a single goal, bars for comparing or tracking in a row. Matcha for progress, pink for a client's personal goal. Charts appear only where they answer a question.</p>
+<div class="ds-row" style="gap:28px">
+<svg aria-hidden="true" width="76" height="76" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#E6EDE0" stroke-width="4"/><circle class="ring" cx="22" cy="22" r="18" fill="none" stroke="#8FAE6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="22.6" transform="rotate(-90 22 22)"/></svg>
+<svg aria-hidden="true" width="76" height="76" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#F6E3E9" stroke-width="4"/><circle class="ring" cx="22" cy="22" r="18" fill="none" stroke="#E58BA6" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="39.5" transform="rotate(-90 22 22)"/></svg>
+<div style="width:260px;display:flex;flex-direction:column;gap:6px"><span class="hand" style="font-size:16px">2 evenings off a week</span><span style="display:block;height:6px;border-radius:6px;background:#EEF2EA;overflow:hidden"><span class="grow" style="display:block;height:100%;width:65%;border-radius:6px;background:#8FAE6B"></span></span><span class="ds-label">65%, 1 so far</span></div>
+</div>
+</section>
+
+<!-- design system: motion -->
+<section class="card ds-section" id="motion">
+<h2 class="h">Motion</h2>
+<p>Short and soft: things fade up as they arrive, panels slide in, confirmations pop, progress grows from zero, quest badges stamp. All of it switches off for people who turn on reduced motion.</p>
+<button class="btn btn-soft" @click="replay++">Replay</button>
+<div class="ds-row" :key="replay" style="margin-top:16px">
+<span class="glass in" style="padding:10px 14px;border-radius:12px;font-size:13px">in (fade up)</span>
+<span class="glass slide" style="padding:10px 14px;border-radius:12px;font-size:13px">slide (panels)</span>
+<span class="glass pop" style="padding:10px 14px;border-radius:12px;font-size:13px">pop (toasts, menus)</span>
+<span class="stamp" style="padding:10px 14px;border-radius:999px;font-size:13px;font-weight:700;background:#E8F0DD;color:#3F5A2A">stamp (quest done)</span>
+<span style="width:160px;display:block;height:6px;border-radius:6px;background:#EEF2EA;overflow:hidden"><span class="grow" style="display:block;height:100%;width:80%;background:#8FAE6B"></span></span>
+</div>
+</section>
+
+<!-- design system: sidebar -->
+<section class="card ds-section" id="sidebar">
+<h2 class="h">Sidebar</h2>
+<p>Remi's logo, the three tabs, the next session and a small "Powered by Uare.ai" credit. The painting changes per tab: misty mountains on Clients and Calendar, lotus on the community. Edit it in js/components/sidebar.js.</p>
+<div class="ds-row" style="align-items:flex-start;gap:20px">
+<div class="ds-stage" style="width:256px"><app-sidebar active="crm"></app-sidebar></div>
+<div class="ds-stage" style="width:256px"><app-sidebar active="comm"></app-sidebar></div>
+</div>
+</section>
+</script>
+<script type="module" src="js/screens/0-design-system.js"></script>
+</body>
+</html>

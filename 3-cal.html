@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cal #3 | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="screen">
+<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<!-- sidebar (js/components/sidebar.js) -->
+<app-sidebar active="cal"></app-sidebar>
+<main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+
+<!-- cal #3: header -->
+<header style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:26px 32px 14px;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 class="h" style="margin:0;font-size:34px;line-height:1.1">Calendar</h1>
+<span class="sub" style="font-size:15px;color:#5E6B58">{{rangeLong}}</span>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<!-- cal #3: view toggle -->
+<div class="glass" data-layer="view toggle" style="display:flex;border-radius:999px;padding:3px;gap:2px">
+<button @click="viewDay" class="btn" aria-label="Day view" :aria-pressed="dayOn" :style="`padding:7px 16px;font-size:13px;background:${dayBg};color:${dayFg}`">Day</button>
+<button @click="viewWeek" class="btn" aria-label="Week view" :aria-pressed="weekOn" :style="`padding:7px 16px;font-size:13px;background:${weekBg};color:${weekFg}`">Week</button>
+</div>
+<div style="display:flex;align-items:center;gap:6px">
+<button @click="prevWeek" class="btn btn-soft" :aria-label="prevLabel" style="padding:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.caretLeft" tint="#A9D8D0" front="#2F3D2E" /></svg></button>
+<span class="num" style="font-size:14px;font-weight:600;min-width:96px;text-align:center">{{rangeShort}}</span>
+<button @click="nextWeek" class="btn btn-soft" :aria-label="nextLabel" style="padding:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.caretRight" tint="#A9D8D0" front="#2F3D2E" /></svg></button>
+</div>
+<button @click="goToday" class="btn btn-soft">Today</button>
+<!-- cal #3: book-cal -->
+<a href="3.1-cal-booking.html" class="btn btn-ink lg" data-layer="book-cal">Book a session</a>
+</div>
+</header>
+
+<div class="scroll" style="position:relative;flex:1;min-height:0;padding:6px 32px 24px;display:flex;gap:16px;align-items:flex-start">
+
+<!-- cal #3: week grid -->
+<section class="card in" data-layer="week grid" style="flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;border-bottom:1px solid #EEF2EA">
+<div style="width:56px;flex:none"></div>
+<template v-for="(d, d_i) in days" :key="d_i">
+<div :style="`flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 0;background:${d.hbg};border-left:1px solid #EEF2EA`">
+<span :style="`font-size:13px;font-weight:600;color:${d.c}`">{{d.name}}</span>
+<span class="h num" style="font-size:20px;line-height:1">{{d.num}}</span>
+<template v-if="d.today"><span style="width:7px;height:7px;border-radius:50%;background:#4F9C8F"></span></template>
+</div>
+</template>
+</div>
+<!-- cal #3: hour grid, scrolls inside the card on short windows -->
+<div class="scroll" style="display:flex;position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="width:56px;flex:none">
+<template v-for="(h, h_i) in hours" :key="h_i"><div class="num" style="height:var(--hr);padding:3px 8px 0 0;text-align:right;font-size:13px;color:#5E6B58">{{h.label}}</div></template>
+</div>
+<template v-for="(d, d_i) in days" :key="d_i">
+<div :style="`flex:1;min-width:0;position:relative;height:calc(13 * var(--hr));border-left:1px solid #EEF2EA;background:${d.bbg}`">
+<div aria-hidden="true" style="position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--hr) - 1px),#EEF2EA calc(var(--hr) - 1px) var(--hr))"></div>
+<template v-for="(e, e_i) in d.evs" :key="e_i">
+<button @click="e.pick" :aria-label="e.aria" class="in" :data-layer="e.layer" :style="`all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:4px;right:4px;top:${e.top};height:${e.h};border-radius:12px;padding:6px 8px;background:${e.bg};border:1px solid ${e.bd};color:#2F3D2E;opacity:${e.op};box-shadow:${e.ring};overflow:visible;display:flex;gap:6px;align-items:flex-start;z-index:${e.z};animation-delay:${e.delay}`">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{e.title}}</span><span class="num" style="font-size:13px;color:#5E6B58;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{e.time}}</span></span>
+<template v-if="e.due"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">wrap-up due</span></template>
+<template v-if="e.missed"><span style="position:absolute;right:6px;top:calc(100% + 4px);font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">missed</span></template><template v-if="e.next"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#2F3D2E;color:#FFFFFF">up next</span></template>
+</button>
+</template>
+<template v-if="d.today">
+<!-- cal #3: now line -->
+<div aria-hidden="true" data-layer="now line" :style="`position:absolute;left:0;right:0;top:${nowTop};height:2px;background:#B23A62;z-index:6;pointer-events:none`">
+<svg width="16" height="16" viewBox="0 0 16 16" style="position:absolute;left:-8px;top:-7px"><circle cx="8" cy="8" r="4" fill="#B23A62" opacity=".35"><animate attributeName="r" values="4;7.5;4" dur="2.4s" repeatCount="indefinite" /><animate attributeName="opacity" values=".4;0;.4" dur="2.4s" repeatCount="indefinite" /></circle><circle cx="8" cy="8" r="4" fill="#B23A62" /></svg>
+<span class="num" style="position:absolute;right:4px;top:-17px;font-size:13px;font-weight:700;color:#B23A62;background:#FFFFFF;border-radius:999px;padding:1px 6px">2:40 PM</span>
+</div>
+</template>
+</div>
+</template>
+</div>
+<!-- cal #3: legend -->
+<div data-layer="legend" style="display:flex;align-items:center;gap:18px;padding:12px 16px;border-top:1px solid #EEF2EA;font-size:13px;color:#5E6B58;background:#FAFBF8">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:12px;border-radius:4px;background:#EEF4E6;border:1px solid #D2E3BD"></span>1:1 session</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:12px;border-radius:4px;background:#E3F2EF;border:1px solid #A9D8D0"></span>Group</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:12px;border-radius:4px;background:repeating-linear-gradient(135deg,#FBECEF 0 3px,#FFFFFF 3px 6px);border:1px solid #F3D3DD"></span>Focus block</span>
+</div>
+</section>
+
+<!-- cal #3: event side panel -->
+<aside data-layer="event side panel" style="width:360px;flex:none;display:flex;flex-direction:column">
+
+<template v-if="sel.isUp">
+<!-- cal #3: session brief -->
+<div class="glass slide" data-layer="session brief" style="border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
+<div style="position:relative;padding:16px 18px 14px;border-bottom:1px solid rgba(47,61,46,.08);overflow:hidden">
+<span style="font-size:13px;font-weight:600;color:#4F6B35">{{sel.upLabel}}</span>
+<div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+<a :href="sel.href" aria-label="Open client profile" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};text-decoration:none;width:50px;height:50px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;background:${sel.av};box-shadow:0 0 0 3px #FFFFFF;background-image:${sel.ph};background-size:cover;background-position:center`">{{sel.ini}}</a>
+<div style="display:flex;flex-direction:column;min-width:0"><a :href="sel.href" class="h" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};font-size:20px;text-decoration:none`">{{sel.client}}</a><span style="font-size:13px;color:#5E6B58">{{sel.program}}</span></div>
+</div>
+<span class="num" style="display:block;margin-top:10px;font-size:14px">{{sel.time}}, {{sel.where}}</span>
+</div>
+<div class="scroll" style="padding:14px 18px;display:flex;flex-direction:column;gap:12px;font-size:13px">
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;color:#5E6B58;font-weight:600">Last time</span><span style="line-height:1.45;font-size:14px">{{sel.last}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#5E6B58;font-weight:600">Goal</span><span style="font-size:14px">{{sel.goal}}</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span :style="`font-size:13px;font-weight:600;color:${sel.fuC}`">Follow-up, {{sel.fuWhen}}</span><span style="line-height:1.4;font-size:14px">{{sel.fu}}</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="font-size:13px;color:#5E6B58;font-weight:600">Energy last check-in</span>
+<span style="display:flex;align-items:center;gap:5px"><template v-for="(d, d_i) in sel.dots" :key="d_i"><span :style="`width:12px;height:12px;border-radius:50%;background:${d.c}`"></span></template><span class="num" style="font-size:13px;color:#5E6B58;margin-left:2px">{{sel.energy}} of 5</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px;padding-top:12px;border-top:1px solid rgba(47,61,46,.08)"><span style="font-size:13px;color:#5E6B58;font-weight:600">Quest to suggest</span><span class="hand" style="font-size:15px">{{sel.q.title}}</span></div>
+</div>
+<div style="display:flex;gap:8px;padding:14px 18px;border-top:1px solid #EEF2EA">
+<a :href="sel.href" class="btn btn-soft" :style="`display:${sel.profD};flex:1;justify-content:center`">Open client</a>
+<button @click="startSession" class="btn btn-ink lg" style="flex:1.2;justify-content:center">{{startLabel}}</button>
+</div>
+</div>
+</template>
+
+<template v-if="sel.isDone">
+<!-- cal #3: wrap-up form -->
+<div class="glass slide" data-layer="wrap-up form" style="border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
+<div style="position:relative;padding:16px 18px 14px;border-bottom:1px solid rgba(47,61,46,.08)">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:#4F6B35">Wrap-up</span>
+<template v-if="w.saved"><span class="chip stamp" style="background:#E8F0DD;color:#3F5A2A;font-weight:700">Saved</span></template>
+<template v-if="w.pending"><span class="chip" style="background:#FBECEF;color:#B23A62;font-weight:700">wrap-up due</span></template></div>
+<div style="display:flex;align-items:center;gap:12px;margin-top:10px">
+<a :href="sel.href" aria-label="Open client profile" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};text-decoration:none;width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:${sel.av};box-shadow:0 0 0 3px #FFFFFF;background-image:${sel.ph};background-size:cover;background-position:center`">{{sel.ini}}</a>
+<div style="display:flex;flex-direction:column"><a :href="sel.href" class="h" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};font-size:19px;text-decoration:none`">{{sel.client}}</a><span class="num" style="font-size:13px;color:#5E6B58">{{sel.day}}, {{sel.time}}</span></div>
+</div>
+</div>
+<div class="scroll" style="padding:14px 18px;display:flex;flex-direction:column;gap:14px;font-size:13px">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5E6B58">What we covered</span>
+<textarea aria-label="What we covered" rows="4" :value="w.covered" @input="w.onCovered" style="resize:none;border:1px solid #E1E8DA;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;background:#FFFFFF;outline:0">{{w.covered}}</textarea></label>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5E6B58">Energy today</span>
+<div style="display:flex;gap:6px"><template v-for="(n, n_i) in w.energies" :key="n_i"><button @click="n.pick" :aria-label="`Energy ${n.n} of 5`" class="btn num" :style="`flex:1;justify-content:center;padding:8px 0;background:${n.bg};color:${n.fg};border:1px solid ${n.bd}`">{{n.n}}</button></template></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;font-weight:600;color:#5E6B58">Next quest size</span>
+<div style="display:flex;gap:6px"><template v-for="(s, s_i) in w.sizes" :key="s_i"><button @click="s.pick" class="btn" :style="`flex:1;justify-content:center;padding:8px 0;background:${s.bg};color:${s.fg};border:1px solid ${s.bd}`">{{s.label}}</button></template></div></div>
+<button @click="w.toggleSend" aria-label="Send recap" class="btn" style="justify-content:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:#FAFBF8;border:1px solid #E7ECE2;font-weight:500;white-space:normal;text-align:left"><span :style="`width:20px;height:20px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:${w.sendBg};border:1px solid ${w.sendBd}`"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 256 256" :style="`opacity:${w.sendOp}`"><path :d="I.check.f" fill="#FFFFFF" /></svg></span>Send recap to {{sel.first}}</button>
+</div>
+<div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid #EEF2EA">
+<template v-if="w.saved"><svg class="stamp" aria-hidden="true" width="40" height="40" viewBox="0 0 44 44" style="flex:none"><circle cx="22" cy="22" r="19" fill="none" stroke="#8FAE6B" stroke-width="2.5" stroke-dasharray="3 3" /><circle cx="22" cy="22" r="14" fill="#E8F0DD" stroke="#8FAE6B" stroke-width="2" /><path d="M15 22.5l5 5 9-10" fill="none" stroke="#4F6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></template>
+<!-- cal #3: save-wrapup -->
+<button @click="w.save" class="btn btn-ink lg" data-layer="save-wrapup" style="flex:1;justify-content:center">{{w.saveLabel}}</button>
+</div>
+</div>
+</template>
+
+<template v-if="sel.isFocus">
+<!-- cal #3: focus card -->
+<div class="glass slide" data-layer="focus card" style="border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
+<div style="padding:16px 18px 14px;border-bottom:1px solid rgba(47,61,46,.08)">
+<span style="font-size:13px;font-weight:600;color:#8C3A55">Focus block</span>
+<div class="h" style="font-size:20px;margin-top:6px">Prep briefs</div>
+<span class="num" style="font-size:14px;color:#5E6B58">{{sel.day}}, {{sel.time}}</span>
+</div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:8px">
+<template v-for="(b, b_i) in sel.briefs" :key="b_i">
+<button @click="b.toggle" class="btn" style="justify-content:flex-start;gap:10px;padding:10px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E7ECE2;font-weight:500;text-align:left;white-space:normal"><span :style="`width:20px;height:20px;flex:none;border-radius:6px;display:flex;align-items:center;justify-content:center;background:${b.bg};border:1px solid ${b.bd}`"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 256 256" :style="`opacity:${b.op}`"><path :d="I.check.f" fill="#FFFFFF" /></svg></span><span style="display:flex;flex-direction:column"><span :style="`font-weight:600;text-decoration:${b.deco}`">{{b.name}}</span><span style="font-size:13px;color:#5E6B58">{{b.sub}}</span></span></button>
+</template>
+<span style="font-size:13px;color:#5E6B58">{{sel.progText}}</span>
+</div>
+</div>
+</template>
+
+<template v-if="sel.isGroup">
+<!-- cal #3: group session card -->
+<div class="glass slide" data-layer="group session card" style="border-radius:22px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
+<div style="position:relative;padding:16px 18px 14px;border-bottom:1px solid rgba(47,61,46,.08)">
+<span style="font-size:13px;font-weight:600;color:#2F6F66">Group session</span>
+<div class="h" style="font-size:20px;margin-top:6px">{{sel.title}}</div>
+<span class="num" style="font-size:13px;color:#5E6B58">{{sel.day}}, {{sel.time}}. {{sel.where}}</span>
+</div>
+<div style="padding:14px 18px;display:flex;flex-direction:column;gap:14px;font-size:13px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:#5E6B58">{{sel.count}} attendees</span>
+<div style="display:flex;align-items:center"><template v-for="(p, p_i) in sel.people" :key="p_i"><span :style="`width:36px;height:36px;flex:none;margin-right:-8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${p.av};box-shadow:0 0 0 2px #FFFFFF;background-image:${p.ph};background-size:cover;background-position:center`">{{p.ini}}</span></template></div></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;font-weight:600;color:#5E6B58">What it is</span><span style="line-height:1.45">{{sel.about}}</span></div>
+<span class="num" style="font-size:13px;color:#5E6B58">{{sel.att}}</span>
+</div>
+<div style="padding:14px 18px;border-top:1px solid #EEF2EA"><a href="2.1-comm-channel.html" class="btn btn-soft" style="justify-content:center;width:100%;box-sizing:border-box">Open {{sel.channel}}</a></div>
+</div>
+</template>
+
+</aside>
+</div>
+
+<!-- assistant button, panel and toast (js/components/assistant.js) -->
+<ai-assistant :ai="ai" :I="I"></ai-assistant>
+</main>
+</div>
+</script>
+<script type="module" src="js/screens/3-cal.js"></script>
+</body>
+</html>

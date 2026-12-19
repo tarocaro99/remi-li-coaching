@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crm #1 | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="screen">
+<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<!-- sidebar (js/components/sidebar.js) -->
+<app-sidebar active="crm"></app-sidebar>
+<main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+
+<!-- crm #1: header -->
+<header style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:26px 32px 14px;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<h1 class="h" style="margin:0;font-size:34px;line-height:1.1">Clients</h1>
+<span class="sub" style="font-size:15px;color:#5E6B58">Thursday, December 17</span>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<label class="glass" style="display:flex;align-items:center;gap:8px;border-radius:999px;padding:9px 14px;width:260px">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.magnifyingGlass" tint="#A9D8D0" front="#5E6B58" /></svg>
+<input aria-label="Search clients" placeholder="Search clients, programs, notes" @input="onQ" style="border:0;outline:0;background:transparent;font-size:14px;flex:1;min-width:0">
+</label>
+<div style="position:relative"><button @click="toggleBell" class="btn btn-soft" aria-label="Notifications" :aria-expanded="bellOpen" style="padding:9px;position:relative"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256"><frost-icon :ic="I.bell" tint="#F4B9CA" front="#2F3D2E" /></svg><span :style="`display:${dotD};position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:#B23A62;border:2px solid #FFFFFF`"></span></button><template v-if="bellOn">
+<!-- crm #1: notifications -->
+<div class="glass slide" role="dialog" aria-label="Notifications" data-layer="notifications" style="position:absolute;top:calc(100% + 10px);right:0;width:340px;z-index:40;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.97)">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(47,61,46,.08)"><span style="font-size:15px;font-weight:700">Notifications</span><button @click="markRead" class="btn" style="all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#4F6B35">{{markLabel}}</button></div>
+<template v-for="(n, n_i) in notes" :key="n_i">
+<a :href="n.href" class="row" :style="`display:flex;gap:12px;padding:12px 16px;text-decoration:none;color:#2F3D2E;border-bottom:1px solid rgba(47,61,46,.06);background:${n.bg}`">
+<span :style="`width:36px;height:36px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${n.av};background-image:${n.ph};background-size:cover;background-position:center`">{{n.ini}}</span>
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;line-height:1.35"><b style="font-weight:600">{{n.who}}</b> {{n.what}}</span><span style="font-size:13px;color:#5E6B58">{{n.when}}</span></span>
+</a>
+</template>
+</div>
+</template></div>
+<button @click="openAdd" class="btn btn-soft">Add client</button>
+<!-- crm #1: book-cal -->
+<a href="3.1-cal-booking.html" class="btn btn-ink lg" data-layer="book-cal"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.calendarPlus" tint="rgba(255,255,255,.3)" front="#FFFFFF" /></svg>Book a session</a>
+</div>
+</header>
+
+<div class="scroll" style="position:relative;flex:1;min-height:0;padding:6px 32px 96px;display:flex;flex-direction:column;gap:18px">
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px"><h2 class="h" style="margin:0;font-size:19px">Needs you today</h2><span class="chip" style="background:#FBECEF;color:#B23A62;font-weight:700">3</span></div>
+<!-- crm #1: needs you today -->
+<div class="card in" data-layer="needs you today" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
+<!-- crm #1: priority item -->
+<div data-layer="priority item" style="padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">Dana Pruitt</span><span style="font-size:13px;color:#B23A62;font-weight:600">Follow-up 3 days overdue</span></div>
+<!-- crm #1: nudge-crm -->
+<button @click="nudgeDana" class="btn btn-ink lg" data-layer="nudge-crm" style="padding:8px 14px;font-size:13px">Send nudge</button>
+</div>
+<div data-layer="priority item" style="padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-left:1px solid rgba(47,61,46,.08)">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">Glenn Ostrowski</span><span style="font-size:13px;color:#5E6B58">Session tomorrow at 10 AM</span></div>
+<a href="1.1-crm-profile.html?id=glenn" class="btn btn-soft" style="padding:8px 14px;font-size:13px">Open brief</a>
+</div>
+<div data-layer="priority item" style="padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-left:1px solid rgba(47,61,46,.08)">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">Ben Lindqvist</span><span style="font-size:13px;color:#5E6B58">Quiet for 14 days</span></div>
+<button @click="checkBen" class="btn btn-soft" style="padding:8px 14px;font-size:13px">Check in</button>
+</div>
+</div>
+</section>
+
+<!-- crm #1: stats -->
+<section class="card" data-layer="stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<!-- crm #1: stat -->
+<div data-layer="stat" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5E6B58">Hours reclaimed</span><span class="num h" style="font-size:30px;line-height:1.1">312</span><span style="font-size:13px;font-weight:600;color:#4F6B35">+18 this week</span></div>
+<div style="display:flex;align-items:flex-end;gap:4px;height:46px" aria-label="Last 8 weeks"><template v-for="(w, w_i) in weeks" :key="w_i"><span class="rise" :style="`width:7px;border-radius:3px;height:${w.h};background:${w.c};animation-delay:${w.d}`"></span></template></div>
+</div>
+<div data-layer="stat" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-left:1px solid rgba(47,61,46,.08)">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#5E6B58">Active clients</span><span class="num h" style="font-size:30px;line-height:1.1">24</span><span style="font-size:13px;color:#5E6B58">6 spots open</span></div>
+<svg aria-hidden="true" width="58" height="58" viewBox="0 0 44 44" style="flex:none"><circle cx="22" cy="22" r="18" fill="none" stroke="#E6EDE0" stroke-width="4" /><circle class="ring" cx="22" cy="22" r="18" fill="none" stroke="#8FAE6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="22.6" transform="rotate(-90 22 22)" /><text x="22" y="25.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2F3D2E" font-family="Hanken Grotesk">80%</text></svg>
+</div>
+<div data-layer="stat" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(47,61,46,.08)">
+<span style="font-size:13px;color:#5E6B58">Revenue in December</span><span class="num h" style="font-size:30px;line-height:1.1">$6,840</span>
+<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;height:6px;border-radius:6px;background:#E6EDE0;overflow:hidden"><div class="grow" style="width:86%;height:100%;border-radius:6px;background:#8FAE6B"></div></div><span class="num" style="font-size:13px;color:#5E6B58">of $8k</span></div>
+</div>
+<div data-layer="stat" style="padding:16px 20px;display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(47,61,46,.08)">
+<span style="font-size:13px;color:#5E6B58">Follow-ups due</span><span class="num h" style="font-size:30px;line-height:1.1">4</span><span style="font-size:13px;color:#B23A62;font-weight:600">2 overdue</span>
+</div>
+</section>
+
+<!-- crm #1: client table -->
+<section class="card" data-layer="client table" style="display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #EEF2EA;gap:12px">
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<template v-for="(f, f_i) in filters" :key="f_i">
+<button @click="f.pick" class="btn" :style="`padding:7px 12px;font-size:13px;background:${f.bg};color:${f.fg};border:1px solid ${f.bd}`">{{f.label}} <span class="num" style="opacity:.7">{{f.n}}</span></button>
+</template>
+</div>
+<span style="font-size:13px;color:#5E6B58">Sorted by priority</span>
+</div>
+<!-- crm #1: table body, scrolls sideways on narrow windows so columns never squeeze -->
+<div style="overflow-x:auto;scrollbar-width:thin;scrollbar-color:#D3DCC8 transparent">
+<div style="min-width:1080px">
+<div style="display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;padding:10px 16px;font-size:13px;font-weight:600;color:#5E6B58;background:#FAFBF8;border-bottom:1px solid #EEF2EA">
+<span>Client</span><span>Program</span><span>Status</span><span>Sessions</span><span>Next session</span><span>Revenue</span><span>Goal</span><span>Latest note</span><span>Follow-up</span>
+</div>
+<template v-for="(r, r_i) in rows" :key="r_i">
+<button @click="r.open" class="row in" :style="`all:unset;cursor:pointer;display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F4EE;font-size:13px;background:${r.bg};animation-delay:${r.delay}`">
+<span style="display:flex;align-items:center;gap:10px;min-width:0"><span :style="`width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${r.av};background-image:${r.ph};background-size:cover;background-position:center`">{{r.ini}}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:14px">{{r.name}}</span><span style="color:#5E6B58;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.email}}</span></span></span>
+<span style="display:flex;flex-direction:column"><span style="font-weight:500">{{r.program}}</span><span style="font-size:13px;color:#5E6B58">{{r.price}}</span></span>
+<span><span class="chip" :style="`background:${r.sBg};color:${r.sFg};font-weight:600`">{{r.status}}</span></span>
+<span style="display:flex;flex-direction:column"><span class="num">{{r.done}} of {{r.total}} done</span><span class="num" style="font-size:13px;color:#5E6B58">{{r.booked}} booked</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-weight:500">{{r.next}}</span><span style="font-size:13px;color:#5E6B58">{{r.nextSub}}</span></span>
+<span class="num" style="font-weight:600">{{r.rev}}</span>
+<span style="display:flex;flex-direction:column;gap:4px;min-width:0"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.goal}}</span><span style="display:block;height:4px;border-radius:4px;background:#EEF2EA;overflow:hidden"><span class="grow" :style="`display:block;height:100%;width:${r.pct};border-radius:4px;background:#8FAE6B`"></span></span></span>
+<span style="color:#2F3D2E;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{r.note}}</span>
+<span style="display:flex;flex-direction:column"><span :style="`font-weight:600;color:${r.fuC}`">{{r.fu}}</span><span :style="`font-size:13px;color:${r.fuC}`">{{r.fuSub}}</span></span>
+</button>
+</template>
+<template v-if="empty">
+<div style="padding:28px;text-align:center;color:#5E6B58;font-size:14px">No clients match that search.</div>
+</template>
+</div>
+</div>
+</section>
+</div>
+
+<template v-if="hasSel">
+<div @click="closeSel" style="position:absolute;inset:0;background:rgba(47,61,46,.12);z-index:19"></div>
+<!-- crm #1: client preview panel -->
+<aside class="slide glass" data-layer="client preview panel" style="position:absolute;top:16px;right:16px;bottom:16px;width:400px;border-radius:24px;z-index:20;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
+<div style="position:relative;padding:20px 20px 16px;border-bottom:1px solid rgba(47,61,46,.08);overflow:hidden">
+<button @click="closeSel" aria-label="Close preview" class="btn btn-soft" style="position:absolute;right:14px;top:14px;padding:7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path :d="I.x.f" fill="#2F3D2E" /></svg></button>
+<div style="display:flex;align-items:center;gap:12px">
+<span :style="`width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;background:${sel.av};box-shadow:0 0 0 3px #FFFFFF;background-image:${sel.ph};background-size:cover;background-position:center`">{{sel.ini}}</span>
+<div style="display:flex;flex-direction:column"><span class="h" style="font-size:22px">{{sel.name}}</span><span style="font-size:13px;color:#5E6B58">{{sel.program}}, {{sel.price}}</span></div>
+</div>
+<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><span class="chip" :style="`background:${sel.sBg};color:${sel.sFg};font-weight:600`">{{sel.status}}</span><template v-for="(t, t_i) in sel.tags" :key="t_i"><span class="chip" style="background:rgba(255,255,255,.8)">{{t.label}}</span></template></div>
+</div>
+<div class="scroll" style="flex:1;padding:16px 20px;display:flex;flex-direction:column;gap:14px;font-size:13px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<span style="display:flex;flex-direction:column;min-width:0"><span style="color:#5E6B58">Email</span><span style="overflow:hidden;text-overflow:ellipsis">{{sel.email}}</span></span>
+<span style="display:flex;flex-direction:column"><span style="color:#5E6B58">Phone</span>{{sel.phone}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="color:#5E6B58">Current goal</span><span style="font-weight:600;font-size:15px">{{sel.goal}}</span><span style="display:block;height:4px;border-radius:4px;background:#EEF2EA;overflow:hidden"><span class="grow" :style="`display:block;height:100%;width:${sel.pct};border-radius:4px;background:#8FAE6B`"></span></span><span style="color:#5E6B58">{{sel.done}} of {{sel.total}} sessions done</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card" style="padding:12px"><span style="display:block;font-size:13px;color:#5E6B58">Next session</span><span style="display:block;font-weight:600;margin-top:2px">{{sel.next}}</span><span style="font-size:13px;color:#5E6B58">{{sel.nextSub}}</span></div>
+<div class="card" style="padding:12px"><span style="display:block;font-size:13px;color:#5E6B58">Follow-up due</span><span :style="`display:block;font-weight:600;margin-top:2px;color:${sel.fuC}`">{{sel.fu}}</span><span :style="`font-size:13px;color:${sel.fuC}`">{{sel.fuSub}}</span></div>
+<div class="card" style="padding:12px"><span style="display:block;font-size:13px;color:#5E6B58">Revenue to date</span><span class="num" style="display:block;font-weight:600;margin-top:2px">{{sel.rev}}</span></div>
+<div class="card" style="padding:12px"><span style="display:block;font-size:13px;color:#5E6B58">Hours reclaimed</span><span class="num" style="display:block;font-weight:600;margin-top:2px">{{sel.hours}}</span></div>
+</div>
+<div class="card" style="padding:12px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:13px;color:#5E6B58">Latest note</span><span style="line-height:1.45">{{sel.note}}</span></div>
+</div>
+<div style="display:flex;gap:8px;padding:14px 92px 14px 20px;border-top:1px solid #EEF2EA">
+<button @click="nudgeSel" class="btn btn-soft" style="flex:1;justify-content:center">Message</button>
+<a :href="sel.href" class="btn btn-ink lg" :style="`display:${sel.profD};flex:1.4;justify-content:center`">Open full profile</a>
+</div>
+</aside>
+</template>
+
+<template v-if="addOn">
+<!-- crm #1: add client scrim -->
+<div data-layer="add client scrim" style="position:absolute;inset:0;z-index:60;background:rgba(47,61,46,.18);display:flex;align-items:center;justify-content:center">
+<!-- crm #1: add client -->
+<div class="glass slide" role="dialog" aria-label="Add client" data-layer="add client" style="width:520px;border-radius:24px;background:rgba(255,255,255,.98);overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid rgba(47,61,46,.08)"><h2 class="h" style="margin:0;font-size:20px">Add a client</h2><button @click="closeAdd" class="btn btn-soft" aria-label="Close" style="padding:7px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path :d="I.x.f" fill="#2F3D2E" /></svg></button></div>
+<div style="padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6B58">Full name<input :value="nf.name" @input="onName" placeholder="e.g. Ines Okafor" style="font:inherit;font-size:15px;font-weight:400;color:#2F3D2E;padding:10px 12px;border:1px solid #DCE4D3;border-radius:12px;outline:0;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6B58">Email<input :value="nf.email" @input="onEmail" placeholder="name@email.com" style="font:inherit;font-size:15px;font-weight:400;color:#2F3D2E;padding:10px 12px;border:1px solid #DCE4D3;border-radius:12px;outline:0;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6B58">Phone<input :value="nf.phone" @input="onPhone" placeholder="(512) 555-0100" style="font:inherit;font-size:15px;font-weight:400;color:#2F3D2E;padding:10px 12px;border:1px solid #DCE4D3;border-radius:12px;outline:0;background:#FFFFFF"></label>
+<div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:600;color:#5E6B58">Program</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><template v-for="(g, g_i) in progs" :key="g_i"><button @click="g.pick" :aria-pressed="g.on" class="btn" :style="`padding:7px 12px;font-size:13px;border-radius:999px;background:${g.bg};color:${g.fg};border:1px solid ${g.bd}`">{{g.label}}</button></template></div></div>
+<label style="grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#5E6B58">How did they find you?<input :value="nf.src" @input="onSrc" placeholder="Referred by Bea" style="font:inherit;font-size:15px;font-weight:400;color:#2F3D2E;padding:10px 12px;border:1px solid #DCE4D3;border-radius:12px;outline:0;background:#FFFFFF"></label>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid rgba(47,61,46,.08);background:#FAFBF8"><span style="font-size:13px;color:#5E6B58">{{addHint}}</span><span style="display:flex;gap:8px"><button @click="closeAdd" class="btn btn-soft">Cancel</button><button @click="saveAdd" class="btn btn-ink lg" :style="`opacity:${saveOp}`" :aria-disabled="saveDis">Add client</button></span></div>
+</div>
+</div>
+</template>
+<!-- assistant button, panel and toast (js/components/assistant.js) -->
+<ai-assistant :ai="ai" :I="I"></ai-assistant>
+</main>
+</div>
+</script>
+<script type="module" src="js/screens/1-crm.js"></script>
+</body>
+</html>

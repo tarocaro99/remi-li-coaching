@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>crm profile #1.1 | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="screen">
+<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<!-- sidebar (js/components/sidebar.js) -->
+<app-sidebar active="crm"></app-sidebar>
+<main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+
+<!-- crm profile #1.1: header -->
+<header style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 32px 8px;gap:16px">
+<!-- crm profile #1.1: back link -->
+<a href="1-crm.html" class="btn btn-soft" data-layer="back link" style="padding:6px 12px;font-size:13px;gap:6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><frost-icon :ic="I.arrowLeft" tint="#BBD3A0" front="#2F3D2E" /></svg>Clients</a>
+</header>
+
+<div class="scroll" style="position:relative;flex:1;min-height:0;padding:6px 32px 96px;display:flex;flex-direction:column;gap:16px">
+
+<!-- crm profile #1.1: profile hero -->
+<section class="card in" data-layer="profile hero" style="flex:none;position:relative;overflow:hidden;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px">
+<div style="display:flex;align-items:center;gap:18px;min-width:0">
+<span :style="`width:64px;height:64px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700;background:${p.av};background-image:${p.ph};background-size:cover;background-position:center;box-shadow:0 0 0 3px #FFFFFF`" role="img" :aria-label="p.name"></span>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h1 class="h" style="margin:0;font-size:30px;line-height:1.1">{{p.name}}</h1><span class="chip" :style="`background:${p.chipBg};color:${p.chipFg};font-weight:700`">{{p.chipLabel}}</span></div>
+<span class="sub" style="font-size:15px;color:#5E6B58">{{p.program}}</span>
+<div style="display:flex;align-items:center;gap:20px;font-size:14px;flex-wrap:wrap;color:#2F3D2E"><span>{{p.email}}</span><span class="num">{{p.phone}}</span><span style="color:#5E6B58">{{p.avail}}</span></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;flex:none">
+<!-- crm profile #1.1: message-crm -->
+<button @click="msg" class="btn btn-soft" data-layer="message-crm">Message</button>
+<!-- crm profile #1.1: book-cal -->
+<a :href="bookHref" class="btn btn-soft" data-layer="book-cal">Book session</a>
+<!-- crm profile #1.1: nudge-crm -->
+<button @click="nudge" class="btn btn-ink lg" data-layer="nudge-crm">{{p.cta}}</button>
+</div>
+</section>
+
+<!-- crm profile #1.1: profile tabs -->
+<div class="glass" data-layer="profile tabs" role="tablist" style="flex:none;align-self:flex-start;display:flex;gap:4px;padding:4px;border-radius:999px">
+<template v-for="(t, t_i) in tabs" :key="t_i">
+<button role="tab" @click="t.pick" class="btn" :style="`padding:8px 18px;font-size:13.5px;background:${t.bg};color:${t.fg};box-shadow:${t.sh}`">{{t.label}}</button>
+</template>
+</div>
+
+<template v-if="isOverview">
+<div class="in" style="flex:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<!-- crm profile #1.1: goal and progress -->
+<section class="card" data-layer="goal and progress" style="padding:20px;display:flex;flex-direction:column;gap:18px">
+<h2 class="h" style="margin:0;font-size:18px">Goal and progress</h2>
+<div style="display:flex;align-items:center;gap:16px">
+<svg aria-hidden="true" width="76" height="76" viewBox="0 0 44 44" style="flex:none"><circle cx="22" cy="22" r="18" fill="none" stroke="#F6E3E9" stroke-width="4" /><circle class="ring" cx="22" cy="22" r="18" fill="none" stroke="#E58BA6" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" :stroke-dashoffset="p.ringOff" transform="rotate(-90 22 22)" /><text x="22" y="25.5" text-anchor="middle" font-size="10" font-weight="700" fill="#2F3D2E" font-family="Hanken Grotesk">{{p.pctLabel}}</text></svg>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#5E6B58">Current goal</span><span class="hand" style="font-size:22px">{{p.goal}}</span><span style="font-size:14px;color:#5E6B58">{{p.goalSub}}</span></div>
+</div>
+<!-- crm profile #1.1: session trail -->
+<div data-layer="session trail" style="position:relative;padding-top:2px">
+<div aria-hidden="true" :style="`position:absolute;left:6%;right:6%;top:${trailLong ? 37 : 15}px;border-top:2px dotted #BBD3A0`"></div>
+<div :style="`position:relative;display:grid;grid-template-columns:repeat(${trailN},minmax(0,1fr));gap:2px`">
+<template v-for="(s, s_i) in trail" :key="s_i">
+<!-- long trails (more than 8 steps) alternate labels above and below so they never collide -->
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+<span v-if="trailLong" :style="`height:16px;font-size:13px;white-space:nowrap;color:${s.lc};font-weight:${s.lw};line-height:1.2;visibility:${s.up ? 'visible' : 'hidden'}`">{{s.label}}</span>
+<span :class="s.cls" :style="`animation-delay:${s.d};width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${s.bg};color:${s.fg};border:2px solid ${s.bd};box-shadow:${s.sh}`">{{s.n}}</span>
+<span :style="`font-size:13px;color:${s.lc};font-weight:${s.lw};line-height:1.2;${trailLong ? 'white-space:nowrap;' : ''}visibility:${s.up ? 'hidden' : 'visible'}`">{{s.label}}</span>
+</div>
+</template>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(47,61,46,.08);padding-top:14px">
+<template v-for="(m, m_i) in metrics" :key="m_i">
+<!-- crm profile #1.1: metric -->
+<div :style="`display:flex;flex-direction:column;gap:2px;border-left:${m.bl};padding-left:${m.pl}`" data-layer="metric"><span style="font-size:13px;color:#5E6B58">{{m.label}}</span><span class="num h" style="font-size:20px">{{m.value}}</span><span :style="`font-size:13px;color:${m.sc};font-weight:${m.sw}`">{{m.sub}}</span></div>
+</template>
+</div>
+</section>
+
+<!-- crm profile #1.1: energy check-ins -->
+<section class="card" data-layer="energy check-ins" style="padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:18px">Energy check-ins</h2><span style="font-size:13px;color:#5E6B58">1 to 5, weekly</span></div>
+<template v-if="hasEnergy">
+<div style="display:flex;align-items:flex-end;gap:14px;height:96px">
+<template v-for="(e, e_i) in energy" :key="e_i">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%"><span class="num" :style="`font-size:13px;font-weight:700;color:${e.vc}`">{{e.v}}</span><span class="rise" :style="`width:100%;max-width:56px;border-radius:8px 8px 4px 4px;height:${e.h};background:${e.c};animation-delay:${e.d}`"></span></div>
+</template>
+</div>
+<div style="display:flex;gap:14px"><template v-for="(e, e_i) in energy" :key="e_i"><span style="flex:1;text-align:center;font-size:13px;color:#5E6B58">{{e.w}}</span></template></div>
+</template>
+<span style="font-size:14px;color:#2F3D2E">{{p.energyNote}}</span>
+</section>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<!-- crm profile #1.1: next session -->
+<section class="card" data-layer="next session" style="padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:18px">Next session</h2><span class="chip" :style="`background:${nx.chipBg};color:${nx.chipFg};font-weight:600`">{{nx.chip}}</span></div>
+<div style="display:flex;flex-direction:column"><span style="font-weight:600;font-size:16px">{{nx.time}}</span><span style="font-size:13px;color:#5E6B58">{{nx.sub}}</span></div>
+<!-- crm profile #1.1: session brief -->
+<div data-layer="session brief" style="background:#FAFBF8;border:1px solid #EEF2EA;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4">
+<span style="font-size:13px;font-weight:600;color:#4F6B35">{{nx.briefTitle}}</span>
+<span><b>{{nx.l1}}</b> {{nx.t1}}</span>
+<span><b>{{nx.l2}}</b> {{nx.t2}}</span>
+</div>
+<a :href="nx.href" class="btn btn-soft" style="justify-content:center;padding:8px 14px;font-size:13px">{{nx.btn}}</a>
+</section>
+
+<!-- crm profile #1.1: follow-up due -->
+<section class="card" data-layer="follow-up due" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:18px">Follow-up</h2><span :style="`font-size:13px;font-weight:700;color:${fu.tc}`">{{fu.badge}}</span></div>
+<span :style="`font-size:15px;font-weight:600;color:${fu.ink};text-decoration:${fu.strike}`">{{fu.title}}</span>
+<span :style="`font-size:13px;color:${fu.tc}`">{{fu.sub}}</span>
+<button @click="fu.toggle" :class="`btn ${fu.cls}`" style="align-self:flex-start;padding:8px 16px;font-size:13px">{{fu.label}}</button>
+</section>
+
+<!-- crm profile #1.1: tasks -->
+<section class="card" data-layer="tasks" style="padding:18px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><h2 class="h" style="margin:0;font-size:18px">Tasks</h2><span class="num" style="font-size:13px;color:#5E6B58">{{taskCount}}</span></div>
+<template v-for="(k, k_i) in tasks" :key="k_i">
+<button @click="k.toggle" role="checkbox" :aria-checked="k.aria" :aria-label="k.label" class="row" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;font-size:14px">
+<span :style="`width:22px;height:22px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${k.bg};border:2px solid ${k.bd}`"><template v-if="k.done"><svg class="stamp" aria-hidden="true" width="13" height="13" viewBox="0 0 256 256"><path :d="I.check.f" fill="#FFFFFF" /></svg></template></span>
+<span :style="`flex:1;color:${k.fg};text-decoration:${k.strike}`">{{k.label}}</span>
+</button>
+</template>
+</section>
+</div>
+</div>
+</template>
+
+<template v-if="isQuests">
+<div class="in" style="flex:none;display:flex;flex-direction:column;gap:14px">
+<!-- crm profile #1.1: quest board summary -->
+<div data-layer="quest board summary" style="display:flex;align-items:baseline;gap:14px;padding:0 4px"><span class="h" style="font-size:20px">{{qTitle}}</span><span style="font-size:14px;color:#5E6B58">{{qSub}}</span></div>
+<!-- crm profile #1.1: quest list -->
+<div class="card" data-layer="quest list" style="overflow:hidden">
+<template v-for="(q, q_i) in quests" :key="q_i">
+<!-- crm profile #1.1: quest row -->
+<div class="in" data-layer="quest row" :style="`display:grid;grid-template-columns:minmax(0,1.6fr) 72px 90px 130px;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #F1F4EE;animation-delay:${q.delay}`">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span class="hand" style="font-size:15.5px">{{q.title}}</span><span style="font-size:13px;color:#5E6B58">{{q.pillar}}</span><template v-if="q.hasQuote"><span style="font-size:13px;color:#2F3D2E;font-style:italic;line-height:1.4;border-left:3px solid #D2E3BD;padding-left:10px;margin-top:3px">{{q.quote}}</span></template></div>
+<span><span class="chip" style="background:#F2F5EE;font-weight:600">{{q.size}}</span></span>
+<span style="font-size:13px;color:#5E6B58">{{q.date}}</span>
+<span style="display:flex;align-items:center;gap:6px"><span class="chip" :style="`background:${q.sBg};color:${q.sFg};font-weight:600`">{{q.status}}</span></span>
+</div>
+</template>
+</div>
+</div>
+</template>
+
+<template v-if="isNotes">
+<div class="in" style="flex:none;display:flex;flex-direction:column;gap:14px;max-width:900px">
+<!-- crm profile #1.1: add note -->
+<div class="glass" data-layer="add note" style="border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center">
+<input :aria-label="notePh" :placeholder="notePh" :value="noteText" @input="onNote" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:14px;padding:8px 10px">
+<!-- crm profile #1.1: add-note-crm -->
+<button @click="addNote" class="btn btn-ink lg" data-layer="add-note-crm">Add note</button>
+</div>
+<!-- crm profile #1.1: timeline -->
+<div data-layer="timeline" style="position:relative;display:flex;flex-direction:column;gap:12px">
+<div aria-hidden="true" style="position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:#E7ECE2"></div>
+<template v-for="(n, n_i) in timeline" :key="n_i">
+<div class="in" :style="`position:relative;display:flex;gap:14px;align-items:flex-start;animation-delay:${n.delay}`">
+<span style="width:40px;flex:none;display:flex;justify-content:center;padding-top:16px"><span :style="`width:10px;height:10px;border-radius:50%;background:${n.tint};box-shadow:0 0 0 3px #FFFFFF`"></span></span>
+<div class="card" :style="`flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:3px;background:${n.bg}`">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-weight:600;font-size:14.5px">{{n.title}}</span><span style="font-size:13px;color:#5E6B58;white-space:nowrap">{{n.date}}</span></div>
+<span style="font-size:13px;color:#2F3D2E;line-height:1.45">{{n.body}}</span>
+<template v-if="n.hasTag"><span class="chip" style="align-self:flex-start;margin-top:4px;background:#FBECEF;color:#8A2C4D;font-weight:600">Private, only you can see this</span></template>
+</div>
+</div>
+</template>
+</div>
+</div>
+</template>
+</div>
+
+<!-- assistant button, panel and toast (js/components/assistant.js) -->
+<ai-assistant :ai="ai" :I="I"></ai-assistant>
+</main>
+</div>
+</script>
+<script type="module" src="js/screens/1.1-crm-profile.js"></script>
+</body>
+</html>

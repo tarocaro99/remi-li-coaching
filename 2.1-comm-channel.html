@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>comm channel #2.1 | Remi Li Coaching</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/x-template" id="screen">
+<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<!-- sidebar (js/components/sidebar.js) -->
+<app-sidebar active="comm"></app-sidebar>
+<main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
+<!-- comm channel #2.1: header -->
+<header style="position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:22px 32px 12px;gap:16px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<a href="2-comm.html" aria-label="Back to Off-Clock Club" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#5E6B58;text-decoration:none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.arrowLeft" tint="#F4B9CA" front="#5E6B58" /></svg>Off-Clock Club</a>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="display:flex;flex-direction:column;gap:1px"><h1 class="h" style="margin:0;font-size:32px;line-height:1.1"># after-bedtime</h1><span class="sub" style="font-size:15px;color:#5E6B58">7 members, mostly evenings</span></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<!-- comm channel #2.1: member stack -->
+<div style="display:flex;align-items:center" data-layer="member stack">
+<template v-for="(s, s_i) in stack" :key="s_i">
+<a :href="s.href" :aria-label="s.name" :tabindex="s.ti" :style="`pointer-events:${s.pe};width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;text-decoration:none;background:${s.av};margin-left:${s.ml};box-shadow:0 0 0 2px #FFFFFF;background-image:${s.ph};background-size:cover;background-position:center`">{{s.ini}}</a>
+</template>
+<span style="margin-left:-8px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F2F5EE;box-shadow:0 0 0 2px #FFFFFF">+2</span>
+</div>
+<button @click="pin" class="btn btn-soft">Pinned</button>
+<button @click="bell" class="btn btn-soft" aria-label="Channel notifications" style="padding:9px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.bell" tint="#F4B9CA" front="#2F3D2E" /></svg></button>
+</div>
+</header>
+
+<div style="position:relative;flex:1;min-height:0;padding:6px 32px 20px;display:flex;gap:18px">
+
+<!-- comm channel #2.1: thread -->
+<section class="card" data-layer="thread" style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<div class="scroll" style="flex:1;min-height:0;display:flex;flex-direction:column-reverse">
+<div style="padding:18px 22px 10px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px;color:#5E6B58;font-size:13px;font-weight:600"><span style="flex:1;height:1px;background:#EEF2EA"></span>Today<span style="flex:1;height:1px;background:#EEF2EA"></span></div>
+<template v-for="(m, m_i) in msgs" :key="m_i">
+<!-- comm channel #2.1: message -->
+<article class="in" data-layer="message" :style="`display:flex;gap:12px;animation-delay:${m.delay};${m.pad}`">
+<span :style="`width:38px;height:38px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${m.av};box-shadow:${m.avSh};background-image:${m.ph};background-size:cover;background-position:center`">
+<template v-if="m.anon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.maskHappy" tint="#A9D8D0" front="#2F3D2E" /></svg></template>
+<template v-if="m.hasIni">{{m.ini}}</template><template v-if="m.isRemi"><img src="assets/remi.jpg" alt="" width="38" height="38" style="width:38px;height:38px;border-radius:50%;object-fit:cover"></template>
+</span>
+<div :style="`flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:${m.boxPad};border-radius:16px;background:${m.bg}`">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+<template v-if="m.link"><a :href="m.href" :tabindex="m.ti" :style="`pointer-events:${m.pe};font-weight:700;font-size:14px;text-decoration:none`">{{m.name}}</a></template>
+<template v-if="m.noLink"><span style="font-weight:700;font-size:14px">{{m.name}}</span></template>
+<template v-if="m.coach"><span class="chip" style="background:#EDF2E2;color:#4F6B35;font-weight:700;padding:2px 9px">Coach</span></template>
+<span style="font-size:13px;color:#5E6B58">{{m.time}}</span>
+<template v-if="m.hasTag"><span class="chip" :style="`background:${m.tagBg};color:#2F3D2E;font-size:13px;padding:2px 9px;font-weight:600`">{{m.tag}}</span></template>
+</div>
+<p style="margin:0;font-size:14.5px;line-height:1.5;color:#2F3D2E;white-space:pre-line">{{m.text}}</p>
+<template v-if="m.attach">
+<!-- comm channel #2.1: attachment -->
+<span class="chip pop" data-layer="attachment" style="align-self:flex-start;background:#F2F5EE;font-weight:600">{{m.attachLabel}}</span>
+</template>
+<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px">
+<template v-for="(x, x_i) in m.rx" :key="x_i">
+<button @click="x.toggle" :aria-label="x.label" :class="`btn ${x.cls}`" :style="`padding:3px 10px 3px 7px;gap:5px;font-size:13px;background:${x.bg};border:1px solid ${x.bd};color:#2F3D2E`"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><frost-icon :ic="x" :tint="x.tint" front="#2F3D2E" /></svg><span class="num">{{x.n}}</span></button>
+</template>
+<button @click="m.reply" class="btn" style="padding:3px 10px;font-size:13px;background:transparent;color:#4F6B35">Reply</button>
+</div>
+</div>
+</article>
+</template>
+</div>
+</div>
+
+<!-- comm channel #2.1: composer -->
+<div class="glass" data-layer="composer" style="margin:0 16px 16px;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,252,248,.85));border:1px solid #E1E8DA">
+<template v-if="hasReply">
+<div class="pop" style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#5E6B58;background:#F2F5EE;border-radius:10px;padding:5px 10px"><span>Replying to <b>{{replyName}}</b></span><button @click="clearReply" aria-label="Cancel reply" class="btn" style="padding:2px;background:transparent"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 256 256" style="flex:none"><path :d="I.x.f" fill="#2F3D2E" /></svg></button></div>
+</template>
+<textarea aria-label="Write a post" placeholder="Share what you picked, or what got in the way" rows="2" :value="draft" @input="onDraft" style="border:0;outline:0;resize:none;background:transparent;font-size:14.5px;line-height:1.45;width:100%"></textarea>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<!-- comm channel #2.1: privacy toggle -->
+<div data-layer="privacy toggle" role="group" aria-label="Privacy" style="display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:#F2F5EE;align-self:flex-start">
+<template v-for="(p, p_i) in privs" :key="p_i">
+<button @click="p.pick" :aria-pressed="p.pressed" class="btn" :style="`padding:5px 12px;font-size:13px;background:${p.bg};color:${p.fg};box-shadow:${p.sh}`">{{p.label}}</button>
+</template>
+</div>
+<span style="font-size:13px;color:#5E6B58">{{privNote}}</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex:none">
+<template v-if="attached"><span class="chip pop" style="background:#EAF5F2">photo attached</span></template>
+<button @click="attach" class="btn btn-soft" aria-label="Attach a photo" style="padding:9px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.paperclip" tint="#A9D8D0" front="#2F3D2E" /></svg></button>
+<!-- comm channel #2.1: post-comm -->
+<button @click="post" class="btn btn-ink lg" data-layer="post-comm" style="padding:10px 20px">Post</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- comm channel #2.1: channel info panel -->
+<aside class="scroll" data-layer="channel info panel" style="width:320px;flex:none;display:flex;flex-direction:column;gap:14px;padding:2px 4px 84px 2px">
+
+<!-- comm channel #2.1: quest drop card -->
+<div class="card in" data-layer="quest drop card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<span class="sub" style="font-size:14px;font-weight:600;color:#4F6B35">This week’s quest</span>
+<div style="display:flex;align-items:center;gap:14px">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span class="hand" style="font-size:19px;line-height:1.2">20 minutes, only yours</span><span style="font-size:14px;color:#2F3D2E;line-height:1.4">After bedtime. Pick something that isn’t a screen.</span></div>
+<svg aria-hidden="true" width="72" height="72" viewBox="0 0 44 44" class="qring" style="flex:none"><circle cx="22" cy="22" r="18" fill="none" stroke="#E6EDE0" stroke-width="4" /><circle class="ring v" cx="22" cy="22" r="18" fill="none" stroke="#8FAE6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" :stroke-dashoffset="ringOff" transform="rotate(-90 22 22)" /><text x="22" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="#2F3D2E" font-family="Hanken Grotesk">{{joinedN}}</text><text x="22" y="29.5" text-anchor="middle" font-size="5.2" fill="#5E6B58" font-family="Hanken Grotesk">of 7 in</text></svg>
+</div>
+<button @click="joinQuest" :aria-pressed="joined" class="btn btn-matcha lg" style="align-self:flex-start;padding:8px 18px;font-size:13px">{{joinLabel}}</button>
+</div>
+
+<!-- comm channel #2.1: channel pulse -->
+<div class="card in" data-layer="channel pulse" style="padding:14px 16px;display:flex;flex-direction:column;animation-delay:.06s">
+<span class="h" style="font-size:16px;margin-bottom:6px">This week</span>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(47,61,46,.06)"><span style="color:#5E6B58">Posts</span><b class="num">18</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(47,61,46,.06)"><span style="color:#5E6B58">Evenings reclaimed, avg</span><b class="num">1.6</b></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0 0"><span style="color:#5E6B58">Answered within a day</span><b class="num">86%</b></div>
+</div>
+
+<!-- comm channel #2.1: members list -->
+<div class="card in" data-layer="members list" style="padding:14px 16px;display:flex;flex-direction:column;gap:4px;animation-delay:.12s">
+<span class="h" style="font-size:16px;margin-bottom:4px">Members</span>
+<template v-for="(p, p_i) in members" :key="p_i">
+<a :href="p.href" class="row" :tabindex="p.ti" :style="`pointer-events:${p.pe};display:flex;align-items:center;gap:10px;padding:6px;border-radius:12px;text-decoration:none`">
+<span :style="`width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${p.av};background-image:${p.ph};background-size:cover;background-position:center`">{{p.ini}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">{{p.name}}</span><span style="font-size:13px;color:#5E6B58">{{p.program}}</span></span>
+<template v-if="p.eve"><span style="font-size:13px;color:#5E6B58">Evenings</span></template>
+</a>
+</template>
+</div>
+
+<!-- comm channel #2.1: privacy note -->
+<p data-layer="privacy note" style="margin:0;padding:0 6px;font-size:13px;line-height:1.45;color:#5E6B58">Private posts go only to Remi and show up in that client’s session brief.</p>
+</aside>
+</div>
+
+<!-- assistant button, panel and toast (js/components/assistant.js) -->
+<ai-assistant :ai="ai" :I="I"></ai-assistant>
+</main>
+</div>
+</script>
+<script type="module" src="js/screens/2.1-comm-channel.js"></script>
+</body>
+</html>

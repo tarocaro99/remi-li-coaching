@@ -1,0 +1,76 @@
+/* Remi Li Coaching: shared styles (glass, buttons, chips, motion). */
+body{margin:0;background:#F8FAF6}
+main{background:#F6F7F4 url(../assets/app-marble.jpg) center/cover no-repeat}
+[data-layer="quest drop card"]>svg:first-child,[data-layer="booking success"]>svg:first-child{display:none}
+[data-layer="header mist"]{opacity:.3}
+svg[viewBox="0 0 256 256"]{overflow:visible}
+.chip{backdrop-filter:blur(6px)}
+*{box-sizing:border-box}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.h{font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+.hand{font-family:'Shantell Sans',system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+h1.h{font-family:'Averia Serif Libre',Georgia,serif;font-weight:400;letter-spacing:-.005em}
+.sub{font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500}
+.bub{border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.35) 22%,rgba(214,236,231,.22) 48%,rgba(246,207,217,.5) 78%,rgba(255,255,255,.75) 96%);box-shadow:inset -3px -5px 10px rgba(246,190,208,.45),inset 4px 3px 8px rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.7),0 6px 14px -8px rgba(79,107,53,.35);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.lg{position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.12),0 8px 18px -8px rgba(47,61,46,.5);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.lg:hover{filter:brightness(1.08)}
+.btn{transition:transform .12s ease,filter .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px) scale(.98)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.6));backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(47,61,46,.04),0 10px 24px -14px rgba(47,61,46,.35)}
+.card{position:relative;isolation:isolate;background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.46));backdrop-filter:blur(30px) saturate(1.35);-webkit-backdrop-filter:blur(30px) saturate(1.35);border:1px solid rgba(255,255,255,.8);border-radius:22px;box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 0 28px rgba(255,255,255,.45),0 1px 2px rgba(47,61,46,.05),0 22px 46px -28px rgba(47,61,46,.34)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.7),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.34;mix-blend-mode:multiply}
+.btn{display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-ink{color:#FFFFFF;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%),radial-gradient(90% 120% at 50% 130%,rgba(187,211,160,.55),transparent 60%),#2F3D2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -3px 8px rgba(0,0,0,.25),0 10px 20px -10px rgba(47,61,46,.7)}
+.btn-matcha{color:#FFFFFF;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 48%,rgba(255,255,255,0) 52%),radial-gradient(90% 120% at 50% 130%,rgba(246,207,217,.5),transparent 60%),#4F6B35;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 8px rgba(0,0,0,.2),0 10px 20px -10px rgba(79,107,53,.7)}
+.btn-soft{color:#2F3D2E;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.55));backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 6px rgba(205,233,226,.35),0 6px 16px -10px rgba(47,61,46,.45)}
+.btn-soft:hover{background:#FFFFFF}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:#F2F5EE;white-space:nowrap}
+.row{transition:background .2s}
+.row:hover{background:rgba(255,255,255,.6)}
+.hov{transition:transform .2s,box-shadow .2s}
+.hov:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(47,61,46,.45)}
+.stamp{animation:stampIn .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stampIn{from{transform:scale(1.6) rotate(-12deg);opacity:0}}
+.ring{animation:ring 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ring{from{stroke-dashoffset:113}}
+.grow{transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.rise{transform-origin:bottom;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:scaleY(0)}}
+.in{animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+.slide{animation:slideIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}}
+.pop{animation:pop .35s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.pad{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(2px) rotate(1deg)}}
+.type{overflow:hidden;animation:typeIn 1.4s steps(40) both}
+@keyframes typeIn{from{max-height:0;opacity:.2}to{max-height:400px;opacity:1}}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#D3DCC8 transparent}
+input,textarea{font:inherit;color:#2F3D2E}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #4F6B35;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.stamp,.bub,.ring,.grow,.rise,.pad,.in,.slide,.pop,.type{animation:none}.lg,.btn,.hov{transition:none}}
+
+/* round 7: one glass layer per region; anything nested is a quiet well, not another card */
+.card .card,.card .glass,.glass .card{background:rgba(255,255,255,.42)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid rgba(47,61,46,.07)!important;border-radius:14px!important}
+.card .card::before,.card .card::after,.glass .card::before,.glass .card::after{display:none}
+.card .hov:hover{transform:none;box-shadow:none}
+.fab{position:absolute;right:28px;bottom:24px;z-index:31;width:56px;height:56px;padding:0!important;justify-content:center;border-radius:50%!important}
+.qring circle.v{transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+
+/* assistant suggestion buttons */
+.ai-option{justify-content:flex-start;border-radius:14px;padding:10px 12px;font-weight:500;border:1px solid #E1E8DA;color:#2F3D2E;white-space:normal;text-align:left}
+
+/* the app fills the browser window; below 1180 x 680 the page scrolls instead of squeezing */
+html,body{height:100%}
+#app{width:100%;height:100%}
+/* in a vertical scroll area, cards keep their full height so the area scrolls instead of clipping them */
+.scroll[style*="flex-direction:column"]>*,.scroll[style*="flex-direction: column"]>*{flex-shrink:0}
+/* calendar hour height: grows on taller windows, scrolls inside the card on short ones */
+:root{--hr:clamp(56px,calc((100vh - 250px) / 13),96px)}
+/* very wide screens: keep the content at a readable width, centred beside the sidebar */
+main>header,main>.scroll,main>div:not([class*="glass"]):not([data-layer]){width:100%;max-width:1680px;margin-inline:auto}
