@@ -7,6 +7,19 @@
 
 @keyframes sheetUp{from{opacity:0;transform:translateY(40px)}}
 
+/* Today's shortlist: card in the desktop sidebar, icon button everywhere smaller */
+.today-btn{display:none!important}
+@media (max-width:1179px){
+  .today-card{display:none!important}
+  .today-btn{display:inline-flex!important;align-self:center}
+}
+
+/* Safe areas: the notch or punch-hole camera, status bar and home bar on iPhone and Android.
+   Real phones fill these from env(); the preview board's frames set them by device. */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+html[data-device="ios"]{--st:59px;--sb:34px}
+html[data-device="android"]{--st:36px;--sb:24px}
+
 /* ============ tablet and phone ============ */
 @media (max-width:1179px){
   .app{min-width:0!important;min-height:0!important}
@@ -58,24 +71,28 @@
 
 /* ============ phone ============ */
 @media (max-width:767px){
-  :root{--tab:calc(66px + env(safe-area-inset-bottom))}
-  html,body{height:100%;overflow:hidden}
-  body{-webkit-text-size-adjust:100%}
+  :root{--tab:calc(66px + var(--sb))}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#FBFCFA}
+  a,button,label{touch-action:manipulation}
+  /* iOS zooms into any field under 16px: keep every field at 16px on phones */
+  input,textarea,select{font-size:16px!important}
+  main,.scroll{overscroll-behavior:contain}
 
   /* app frame: top bar, the screen, bottom tab bar */
-  .app{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "main" "nav";height:100dvh!important}
-  .app::before{content:"";grid-area:top;background:rgba(251,252,250,.92);border-bottom:1px solid rgba(47,61,46,.07)}
+  .app{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "main" "nav";height:100dvh!important;padding-left:var(--sl);padding-right:var(--sr)}
+  .app::before{content:"";grid-area:top;margin:0 calc(-1 * var(--sr)) 0 calc(-1 * var(--sl));background:rgba(251,252,250,.96);border-bottom:1px solid rgba(47,61,46,.07)}
   .side{display:contents!important}
-  .side-logo{grid-area:top;align-self:center;justify-self:start;padding:8px 16px!important;gap:8px!important;position:relative;z-index:2}
+  .side-logo{grid-area:top;align-self:end;justify-self:start;padding:calc(var(--st) + 6px) 16px 8px!important;gap:8px!important;position:relative;z-index:2}
   .side-logo svg{width:34px;height:34px}
   .side-logo .logo{font-size:19px!important}
   .side-logo .side-word>span:last-child{font-size:8.5px!important;margin-top:3px!important}
   .side-next,.side-credit,.remi-text{display:none!important}
-  .side-foot{grid-area:top;align-self:center;justify-self:end;margin:0!important;padding-right:12px;z-index:2}
+  .side-foot{grid-area:top;align-self:end;justify-self:end;margin:0!important;padding:0 16px 9px 0;z-index:2}
   [data-layer="remi card"]{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:50%!important}
   [data-layer="remi card"] img{width:34px!important;height:34px!important;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3px rgba(47,61,46,.12)}
 
-  .side-nav{grid-area:nav;min-height:var(--tab);box-sizing:border-box;flex-direction:row!important;justify-content:space-around;gap:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(251,252,250,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(47,61,46,.08);position:relative;z-index:50}
+  .side-nav{grid-area:nav;min-height:var(--tab);box-sizing:border-box;flex-direction:row!important;justify-content:space-around;gap:0!important;padding:6px 8px calc(6px + var(--sb));background:rgba(251,252,250,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(47,61,46,.08);position:relative;z-index:50}
   .side-nav a{flex:1;flex-direction:column;gap:3px!important;padding:4px 0!important;background:none!important;box-shadow:none!important;color:#2F3D2E!important;font-size:12px!important;font-weight:600!important;border-radius:0!important}
   .side-nav .nav-ic{width:60px;height:32px;align-items:center;justify-content:center;border-radius:999px;transition:background .25s}
   .side-nav a[aria-current="page"] .nav-ic{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),#2F3D2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -8px rgba(47,61,46,.6)}
@@ -101,14 +118,14 @@
 
   /* assistant button, panel and toasts float above the tab bar */
   .fab{position:fixed!important;right:16px!important;bottom:calc(var(--tab) + 14px)!important;width:52px!important;height:52px!important}
-  [data-layer="assistant panel"]{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(var(--tab) + 78px)!important;max-height:calc(100dvh - var(--tab) - 150px);overflow:auto;animation-name:sheetUp!important}
+  [data-layer="assistant panel"]{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(var(--tab) + 78px)!important;max-height:calc(100dvh - var(--tab) - var(--st) - 150px);overflow:auto;animation-name:sheetUp!important}
   .pop.glass[style*="translateX(-50%)"]{position:fixed!important;bottom:calc(var(--tab) + 22px)!important;max-width:calc(100% - 32px);white-space:normal;text-align:center}
 
   /* sheets and scrims cover the whole screen, tab bar included */
   .scrim,[data-layer="add client scrim"]{position:fixed!important;z-index:60!important}
 
   /* ---------- crm #1 ---------- */
-  main>header [aria-label="Notifications"]+[data-layer="notifications"],[data-layer="notifications"]{position:fixed!important;top:64px!important;left:12px!important;right:12px!important;width:auto!important;max-height:70vh;overflow:auto}
+  main>header [aria-label="Notifications"]+[data-layer="notifications"],[data-layer="notifications"]{position:fixed!important;top:calc(var(--st) + 64px)!important;left:12px!important;right:12px!important;width:auto!important;max-height:70vh;overflow:auto}
   [data-layer="needs you today"]{grid-template-columns:minmax(0,1fr)!important}
   [data-layer="needs you today"]>[data-layer="priority item"]{border-left:0!important;padding:14px 16px!important}
   [data-layer="needs you today"]>[data-layer="priority item"]+[data-layer="priority item"]{border-top:1px solid rgba(47,61,46,.08)}
@@ -141,10 +158,10 @@
   .crm-row>span:nth-child(7)::before{content:"Goal";margin-bottom:0}
 
   /* preview panel and dialogs open as bottom sheets */
-  [data-layer="client preview panel"]{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:88dvh;border-radius:24px 24px 0 0!important;animation-name:sheetUp!important;z-index:61!important;padding-bottom:env(safe-area-inset-bottom)}
+  [data-layer="client preview panel"]{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0!important;animation-name:sheetUp!important;z-index:61!important;padding-bottom:var(--sb)}
   [data-layer="client preview panel"]>div:last-child{padding:12px 16px!important}
   [data-layer="add client scrim"]{align-items:flex-end!important}
-  [data-layer="add client"]{width:100%!important;border-radius:24px 24px 0 0!important;max-height:92dvh;overflow:auto;animation-name:sheetUp!important}
+  [data-layer="add client"]{width:100%!important;border-radius:24px 24px 0 0!important;max-height:calc(100dvh - var(--st) - 24px);padding-bottom:var(--sb);overflow:auto;animation-name:sheetUp!important}
   [data-layer="add client"]>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important;padding:16px!important}
   [data-layer="add client"]>div:nth-child(2)>label{grid-column:auto!important}
   [data-layer="add client"]>div:last-child{flex-direction:column;align-items:stretch!important}
@@ -283,4 +300,17 @@
 @media (min-width:768px) and (max-width:979px){
   /* info panel is hidden here, so keep the Post button clear of the assistant button */
   [data-layer="composer"]{margin-right:84px!important}
+}
+/* touch screens: hover effects would stick after a tap */
+@media (hover:none){
+  .hov:hover{transform:none!important}
+  .row:hover{background:transparent}
+  .lg:hover,.btn-soft:hover{filter:none}
+}
+@media (max-width:767px){
+  .side-foot{flex-direction:row!important;align-items:center;gap:10px!important}
+  .today-btn{padding:7px!important}
+  .today-drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0!important;padding-bottom:var(--sb);animation-name:sheetUp!important}
+  .today-drawer>div:first-child{padding:18px 16px 12px!important}
+  .today-drawer>.scroll{padding:12px 16px 16px!important}
 }

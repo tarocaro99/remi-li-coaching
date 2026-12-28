@@ -7,6 +7,7 @@ import { ICON_DATA } from './icons.js';
 import { FrostIcon, iconDefs } from './components/frost-icon.js';
 import { AppSidebar } from './components/sidebar.js';
 import { AiAssistant } from './components/assistant.js';
+import { TodayCard, TodayButton, TodayDrawer } from './components/today.js';
 
 // Icons with the clip-path id the frosted style needs.
 export const ICONS = markRaw(Object.fromEntries(
@@ -92,6 +93,11 @@ function applyQuery(state) {
   }
 }
 
+// The preview board names each phone frame (window.name = 'device-ios' or 'device-android')
+// so the app can reserve the status bar and home bar of that phone, even after navigating.
+const DEVICE = /^device-(ios|android)$/.exec(window.name);
+if (DEVICE) document.documentElement.dataset.device = DEVICE[1];
+
 export function mount(Screen) {
   const screen = new Screen({});
   applyQuery(screen.state);
@@ -110,5 +116,8 @@ export function mount(Screen) {
     .component('frost-icon', FrostIcon)
     .component('app-sidebar', AppSidebar)
     .component('ai-assistant', AiAssistant)
+    .component('today-card', TodayCard)
+    .component('today-button', TodayButton)
+    .component('today-drawer', TodayDrawer)
     .mount('#app');
 }

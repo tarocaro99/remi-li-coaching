@@ -4,7 +4,13 @@ A clickable prototype of the three tabs an independent coach would use every day
 
 **Live prototype:** https://tarocaro99.github.io/remi-li-coaching/
 
-Built for desktop. The layout fills any window from 1180 × 680 up to large monitors, where the content stays centred at a readable width. Every page scrolls vertically when its content is taller than the window.
+Works on desktop, tablet and phone (`css/responsive.css`):
+
+- **Desktop** (1180 px and up): the full sidebar layout, centred at a readable width on large monitors.
+- **Tablet** (768 to 1179 px): the sidebar becomes an icon rail and wide grids reflow.
+- **Phone** (up to 767 px): a top bar and bottom tab bar, one column of cards, client cards in place of the table, side panels as bottom sheets, and the calendar opens on today. Safe areas for the iPhone notch, Android camera and home bars are respected, fields stay at 16 px so iOS never zooms, and the app can be added to the home screen.
+
+**Today's shortlist** (`js/components/today.js`) is on every screen: a card in the desktop sidebar, a checklist button on tablets and phones. Remi picks up to five things for the day from suggestions or adds her own, ticks them off, and the list follows her from screen to screen.
 
 ## Run it
 
@@ -41,9 +47,11 @@ Inside each page, comments mark every section, for example `<!-- crm #1: client 
 **Shared files**
 
 - `css/app.css`: colours, frosted glass, buttons, chips, motion
+- `css/responsive.css`: tablet and phone layouts, safe areas
 - `js/app.js`: the small runtime every screen uses (state, toasts, client photos, links)
 - `js/components/sidebar.js`: left sidebar and tabs
 - `js/components/assistant.js`: assistant button, panel and confirmation toast
+- `js/components/today.js`: today's shortlist (sidebar card, button, panel)
 - `js/components/frost-icon.js`: the frosted-glass icon style
 - `js/icons.js`: icon shapes (Phosphor Icons, MIT)
 - `assets/`: client photos, sidebar paintings, background

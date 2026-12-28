@@ -1,4 +1,4 @@
-// Left sidebar: logo, the three tabs, next session, Remi's card and the Uare.ai credit.
+// Left sidebar: logo, the three tabs, next session, today's shortlist, Remi's card and the Uare.ai credit.
 // <app-sidebar active="crm|comm|cal"></app-sidebar>
 
 const TABS = [{"key": "crm", "label": "Clients", "icon": "usersThree", "href": "1-crm.html", "tint": "#BBD3A0"}, {"key": "comm", "label": "Off-Clock Club", "icon": "chatCircleDots", "href": "2-comm.html", "tint": "#F4B9CA"}, {"key": "cal", "label": "Calendar", "icon": "calendarHeart", "href": "3-cal.html", "tint": "#A9D8D0"}];
@@ -42,7 +42,11 @@ export const AppSidebar = {
 <span style="display:block;font-size:13px;color:#5E6B58">Next session, 4:30 PM</span>
 <a href="3-cal.html?sel=tanvi" style="display:block;font-size:14px;font-weight:600;margin-top:2px;text-decoration:none">Tanvi Kulkarni</a>
 </div>
+<!-- today's shortlist (js/components/today.js): a card here on desktop, an icon button on tablets and phones -->
+<today-card></today-card>
 <div class="side-foot" style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:10px">
+<today-button :I="$root.I"></today-button>
+<today-drawer :I="$root.I"></today-drawer>
 <!-- Remi's card: opens the design system (0-design-system.html) -->
 <a href="0-design-system.html" :aria-current="active === 'ds' ? 'page' : null" aria-label="Remi Li, Pro plan. Open the design system" title="Design system" class="glass" data-layer="remi card" :style="active === 'ds' ? 'box-shadow:0 0 0 2px #2F3D2E' : ''" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;text-decoration:none;color:inherit">
 <img src="assets/remi.jpg" alt="" width="36" height="36" data-layer="remi photo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none">
