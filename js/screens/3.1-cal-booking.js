@@ -88,7 +88,7 @@ class Screen extends DCLogic {
     const empty = { bg:'#FBFCFA', bs:'dashed', bd:'#DCE4D3', fg:'#5E6B58', ic:'#5E6B58' };
     const full = { bg:'#FFFFFF', bs:'solid', bd:'#E7ECE2', fg:'#2F3D2E', ic:'#2F3D2E' };
     const sumRows = [
-      { ...(ty ? full : empty), label:'Session', value: ty ? ty.title : 'Not chosen yet', sub: ty ? dur + ' min' : '', ...I.sparkle, tint:'#B9CCF2' },
+      { ...(ty ? full : empty), label:'Session', value: ty ? ty.title : 'Not chosen yet', sub: ty ? dur + ' min' : '', ...I.videoCamera, tint:'#B9CCF2' },
       { ...(curSlot ? full : empty), label:'Date and time', value: curSlot ? slotDate : 'Not chosen yet', sub: curSlot ? slotTime + ' to ' + slotEnd : '', ...I.calendarCheck, tint:'#BBD3A0' },
       { ...(ty ? full : empty), label:'Location', value: where || 'Not chosen yet', sub: ty ? (where === 'Studio' ? 'Remi’s studio' : 'Link added to the invite') : '', ...I.mapPin, tint:'#A9D8D0' },
       { ...full, label:'Price', value: price[0], sub: price[1], ...I.coins, tint:'#F4B9CA' }
@@ -98,7 +98,7 @@ class Screen extends DCLogic {
     // review
     const review = [
       { label:'Client', value: cl.name, ...I.user, tint:'#BBD3A0' },
-      { label:'Session', value: ty ? ty.title + ', ' + dur + ' min' : '', ...I.sparkle, tint:'#B9CCF2' },
+      { label:'Session', value: ty ? ty.title + ', ' + dur + ' min' : '', ...I.videoCamera, tint:'#B9CCF2' },
       { label:'When', value: curSlot ? slotDate + ', ' + slotTime : '', ...I.calendarCheck, tint:'#BBD3A0' },
       { label:'Where', value: where || '', ...I.mapPin, tint:'#A9D8D0' },
       { label:'Price', value: price[0], ...I.coins, tint:'#F4B9CA' },

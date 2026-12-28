@@ -74,8 +74,8 @@
 <template v-for="(e, e_i) in d.evs" :key="e_i">
 <button @click="e.pick" :aria-label="e.aria" class="in" :data-layer="e.layer" :style="`all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:4px;right:4px;top:${e.top};height:${e.h};border-radius:12px;padding:6px 8px;background:${e.bg};border:1px solid ${e.bd};color:#2F3D2E;opacity:${e.op};box-shadow:${e.ring};overflow:visible;display:flex;gap:6px;align-items:flex-start;z-index:${e.z};animation-delay:${e.delay}`">
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{e.title}}</span><span class="num" style="font-size:13px;color:#5E6B58;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{e.time}}</span></span>
-<template v-if="e.due"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">wrap-up due</span></template>
-<template v-if="e.missed"><span style="position:absolute;right:6px;top:calc(100% + 4px);font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">missed</span></template><template v-if="e.next"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#2F3D2E;color:#FFFFFF">up next</span></template>
+<template v-if="e.due"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">Wrap-up due</span></template>
+<template v-if="e.missed"><span style="position:absolute;right:6px;top:calc(100% + 4px);font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#FBECEF;color:#B23A62;border:1px solid #F3D3DD">Missed</span></template><template v-if="e.next"><span style="position:absolute;right:6px;bottom:-8px;font-size:13px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#2F3D2E;color:#FFFFFF">Up next</span></template>
 </button>
 </template>
 <template v-if="d.today">
@@ -133,7 +133,7 @@
 <div style="position:relative;padding:16px 18px 14px;border-bottom:1px solid rgba(47,61,46,.08)">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;color:#4F6B35">Wrap-up</span>
 <template v-if="w.saved"><span class="chip stamp" style="background:#E8F0DD;color:#3F5A2A;font-weight:700">Saved</span></template>
-<template v-if="w.pending"><span class="chip" style="background:#FBECEF;color:#B23A62;font-weight:700">wrap-up due</span></template></div>
+<template v-if="w.pending"><span class="chip" style="background:#FBECEF;color:#B23A62;font-weight:700">Wrap-up due</span></template></div>
 <div style="display:flex;align-items:center;gap:12px;margin-top:10px">
 <a :href="sel.href" aria-label="Open client profile" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};text-decoration:none;width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;background:${sel.av};box-shadow:0 0 0 3px #FFFFFF;background-image:${sel.ph};background-size:cover;background-position:center`">{{sel.ini}}</a>
 <div style="display:flex;flex-direction:column"><a :href="sel.href" class="h" :tabindex="sel.ti" :style="`pointer-events:${sel.pe};font-size:19px;text-decoration:none`">{{sel.client}}</a><span class="num" style="font-size:13px;color:#5E6B58">{{sel.day}}, {{sel.time}}</span></div>

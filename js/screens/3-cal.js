@@ -6,7 +6,7 @@ const PHONE = matchMedia('(max-width: 767px)');
 const revealPanel = () => { if (PHONE.matches) setTimeout(() => document.querySelector('[data-layer="event side panel"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view: PHONE.matches ? 'day' : 'week', dayI:3, saved:{ marcusMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view: PHONE.matches ? 'day' : 'week', dayI:3, saved:{ glennMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     // Hour rows stretch with the window: --hr is set in css/app.css.
@@ -31,7 +31,7 @@ class Screen extends DCLogic {
     const BSUB = { 'Tanvi Kulkarni':'Energy 2 of 5, keep it Micro', 'Dana Pruitt':'Follow-up overdue, plan her wrap-up', 'Glenn Ostrowski':'Pottery studio shortlist', 'Bea Halloran':'Solo movie plan', 'Elaine Dorsey':'Lisbon first-night plan', 'Marisol Ibarra':'Intake Monday 9:00 AM' };
     const ONE = { ...I.chatCircleDots }, GRP = { ...I.usersThree }, FOC = { ...I.notebook };
     const E = [
-      { id:'marcusMon', d:0, s:10, e:11, kind:'one', who:'glenn', title:'Glenn Ostrowski', time:'10:00 to 11:00 AM', done:true, day:'Mon, Dec 14' },
+      { id:'glennMon', d:0, s:10, e:11, kind:'one', who:'glenn', title:'Glenn Ostrowski', time:'10:00 to 11:00 AM', done:true, day:'Mon, Dec 14' },
       { id:'f1', d:0, s:13, e:15, kind:'focus', title:'Prep briefs', time:'1:00 to 3:00 PM', done:true, day:'Mon, Dec 14' },
       { id:'offduty', d:0, s:19.5, e:20.5, kind:'group', title:'After Bedtime circle', time:'7:30 to 8:30 PM', done:true, day:'Mon, Dec 14', about:'Monthly evening circle for parents reclaiming one hour a week. Each person shares a win and picks a Micro quest.', channel:'#after-bedtime', where:'Video', count:8, att:'88%', ppl:['DP','AK','TO','MR','LP','+3'] },
       { id:'elaine', d:1, s:11, e:12, kind:'one', who:'elaine', title:'Elaine Dorsey', time:'11:00 AM to 12:00 PM', done:true, day:'Tue, Dec 15' },
@@ -41,7 +41,7 @@ class Screen extends DCLogic {
       { id:'table', d:2, s:18, e:19, kind:'group', title:'Table for One meetup', time:'6:00 to 7:00 PM', done:true, day:'Wed, Dec 16', about:'A solo-dining meetup at a neighborhood café. Everyone arrives alone and leaves with one new table-for-one habit.', channel:'#table-for-one', where:'Café on 5th', count:6, att:'83%', ppl:['BH','SB','NK','OD','+2'] },
       { id:'tanvi', d:3, s:16.5, e:17.5, kind:'one', who:'tanvi', title:'Tanvi Kulkarni', time:'4:30 to 5:30 PM', day:'Thu, Dec 17', next:true },
       { id:'danaThu', d:3, s:19.5, e:20.5, kind:'one', who:'dana', title:'Dana Pruitt', time:'7:30 to 8:30 PM', day:'Thu, Dec 17' },
-      { id:'marcusFri', d:4, s:10, e:11, kind:'one', who:'glenn', title:'Glenn Ostrowski', time:'10:00 to 11:00 AM', day:'Fri, Dec 18' },
+      { id:'glennFri', d:4, s:10, e:11, kind:'one', who:'glenn', title:'Glenn Ostrowski', time:'10:00 to 11:00 AM', day:'Fri, Dec 18' },
       { id:'f3', d:4, s:13, e:14, kind:'focus', title:'Prep briefs', time:'1:00 to 2:00 PM', day:'Fri, Dec 18' }
     ];
     const st = this.state;

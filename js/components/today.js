@@ -12,7 +12,7 @@ const MAX = 5;
 // Suggestions come from what the other screens already know needs Remi today.
 const SUGGESTED = [
   { id: 'dana-fu', title: 'Send Dana her follow-up', sub: '3 days overdue', href: '1.1-crm-profile.html', urgent: true },
-  { id: 'dana-wrap', title: 'Write Dana’s Tuesday wrap-up', sub: 'Wrap-up due', href: '3-cal.html?sel=danaTue', urgent: true },
+  { id: 'dana-wrap', title: 'Write Dana’s Tuesday wrap-up', sub: 'Wrap-up due', href: '3-cal.html?sel=danaTue&dayI=1', urgent: true },
   { id: 'tanvi-brief', title: 'Read Tanvi’s brief', sub: 'Session at 4:30 PM', href: '3-cal.html?sel=tanvi' },
   { id: 'tanvi-log', title: 'Send Tanvi the sleep-log template', sub: 'Due tomorrow', href: '1.1-crm-profile.html?id=tanvi' },
   { id: 'ben-check', title: 'Check in on Ben', sub: 'Quiet for 14 days', href: '1.1-crm-profile.html?id=ben' },
@@ -132,7 +132,7 @@ export const TodayDrawer = {
 <div class="scroll" style="flex:1;min-height:0;padding:14px 20px 20px;display:flex;flex-direction:column;gap:18px">
 <div v-if="allDone" class="pop" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#EEF4E6">
 <svg class="stamp" aria-hidden="true" width="36" height="36" viewBox="0 0 44 44" style="flex:none"><circle cx="22" cy="22" r="19" fill="none" stroke="#8FAE6B" stroke-width="2.5" stroke-dasharray="3 3" /><circle cx="22" cy="22" r="14" fill="#E8F0DD" stroke="#8FAE6B" stroke-width="2" /><path d="M15 22.5l5 5 9-10" fill="none" stroke="#4F6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
-<span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px">Day cleared</span><span style="font-size:13px;color:#5E6B58">Everything on the list is done. Time to be off the clock.</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px">Day cleared</span><span style="font-size:13px;color:#5E6B58">Everything on today’s list is done.</span></span>
 </div>
 
 <div style="display:flex;flex-direction:column">

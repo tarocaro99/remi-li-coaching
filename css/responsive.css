@@ -25,7 +25,7 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .app{min-width:0!important;min-height:0!important}
   main>header,main>.scroll,main>div:not([class*="glass"]):not([data-layer]){max-width:none!important}
 
-  /* CRM: needs-you and stats go two-up */
+  /* CRM: stats go two-up */
   [data-layer="stats"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   [data-layer="stats"]>[data-layer="stat"]:nth-child(3){border-left:0!important}
   [data-layer="stats"]>[data-layer="stat"]:nth-child(n+3){border-top:1px solid rgba(47,61,46,.08)}
@@ -67,6 +67,11 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .cal-body{flex-direction:column!important;align-items:stretch!important}
   .cal-body>[data-layer="week grid"]{flex:none!important;height:min(70vh,760px)}
   [data-layer="event side panel"]{width:auto!important}
+  [data-layer="colour"]>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [data-layer="type"]>div{grid-template-columns:160px minmax(0,1fr)!important}
+  [data-layer="type"]>div>span:last-child:not(:nth-child(2)){grid-column:2}
+  /* the info panel is hidden here, so keep the Post button clear of the assistant button */
+  [data-layer="composer"]{margin-right:84px!important}
 }
 
 /* ============ phone ============ */
@@ -227,12 +232,10 @@ html[data-device="android"]{--st:36px;--sb:24px}
 
   /* ---------- cal #3: day view on top, the brief or wrap-up underneath ---------- */
   main>header:has(.cal-actions) .sub{font-size:14px!important}
-  .cal-actions{display:grid!important;grid-template-columns:auto 1fr auto;gap:8px!important}
-  .cal-actions>[data-layer="view toggle"]{grid-column:1}
-  .cal-actions>div:nth-child(2){grid-column:2 / 4;justify-self:end}
+  .cal-actions{flex-wrap:wrap;gap:8px!important}
+  .cal-actions>div:nth-child(2){margin-left:auto}
   .cal-actions>div:nth-child(2)>span{min-width:0!important;padding:0 4px}
-  .cal-actions>button{grid-column:1}
-  .cal-actions>[data-layer="book-cal"]{grid-column:2 / 4;justify-content:center;margin-left:0!important}
+  .cal-actions>[data-layer="book-cal"]{flex:1;justify-content:center;margin-left:0!important}
   .cal-body{flex-direction:column!important;align-items:stretch!important;padding-bottom:88px!important}
   .cal-body>[data-layer="week grid"]{flex:none!important;height:62dvh;min-height:420px}
   [data-layer="week grid"]>div:first-child>div:first-child,[data-layer="week grid"] .scroll>div:first-child{width:46px!important}
@@ -291,26 +294,26 @@ html[data-device="android"]{--st:36px;--sb:24px}
   [data-layer="colour"],[data-layer="type"]{padding:18px 16px!important}
   [data-layer="colour"]>div,[data-layer="type"]>div{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
   [data-layer="colour"]>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media (min-width:768px) and (max-width:979px){
-  [data-layer="colour"]>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  [data-layer="type"]>div{grid-template-columns:160px minmax(0,1fr)!important}
-  [data-layer="type"]>div>span:last-child:not(:nth-child(2)){grid-column:2}
-}
-@media (min-width:768px) and (max-width:979px){
-  /* info panel is hidden here, so keep the Post button clear of the assistant button */
-  [data-layer="composer"]{margin-right:84px!important}
-}
-/* touch screens: hover effects would stick after a tap */
-@media (hover:none){
-  .hov:hover{transform:none!important}
-  .row:hover{background:transparent}
-  .lg:hover,.btn-soft:hover{filter:none}
-}
-@media (max-width:767px){
+
+  /* ---------- today's shortlist ---------- */
   .side-foot{flex-direction:row!important;align-items:center;gap:10px!important}
   .today-btn{padding:7px!important}
   .today-drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0!important;padding-bottom:var(--sb);animation-name:sheetUp!important}
   .today-drawer>div:first-child{padding:18px 16px 12px!important}
   .today-drawer>.scroll{padding:12px 16px 16px!important}
+
+  /* ---------- details ---------- */
+  /* sideways scrollers fade at the edge, so a cut-off chip reads as "more this way" */
+  [data-layer="channels card"],[data-layer="client table"]>div:first-child>div,.trail-wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  /* a lone primary action fills the row instead of floating at the right */
+  main>header [data-layer="post-comm"]{flex:1;justify-content:center;margin-left:0!important}
+  /* booking is a focused flow; the assistant button would sit on top of Continue */
+  main:has([data-layer="step trail"]) .fab{display:none!important}
+}
+
+/* touch screens: hover effects would stick after a tap */
+@media (hover:none){
+  .hov:hover{transform:none!important}
+  .row:hover{background:transparent}
+  .lg:hover,.btn-soft:hover{filter:none}
 }
