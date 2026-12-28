@@ -145,7 +145,7 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .crm-sort{display:none}
   .crm-grid{min-width:0!important}
   .crm-head{display:none!important}
-  .crm-row{width:100%;box-sizing:border-box!important;align-items:start!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"client client" "prog status" "next fu" "sess rev" "goal goal"!important;gap:12px 14px!important;padding:16px!important;border-bottom:1px solid #EEF2EA!important}
+  .crm-row{width:100%!important;box-sizing:border-box!important;align-items:start!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"client client" "prog status" "next fu" "sess rev" "goal goal"!important;gap:12px 14px!important;padding:16px!important;border-bottom:1px solid #EEF2EA!important}
   .crm-row>span:nth-child(1){grid-area:client}
   .crm-row>span:nth-child(2){grid-area:prog}
   .crm-row>span:nth-child(3){grid-area:status;justify-self:end;align-self:start}
@@ -301,6 +301,7 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .today-drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0!important;padding-bottom:var(--sb);animation-name:sheetUp!important}
   .today-drawer>div:first-child{padding:18px 16px 12px!important}
   .today-drawer>.scroll{padding:12px 16px 16px!important}
+  .today-drawer .scroll>div:last-child>div:first-child>span:last-child{display:none}
 
   /* ---------- details ---------- */
   /* sideways scrollers fade at the edge, so a cut-off chip reads as "more this way" */
@@ -316,4 +317,54 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .hov:hover{transform:none!important}
   .row:hover{background:transparent}
   .lg:hover,.btn-soft:hover{filter:none}
+}
+
+/* ============ phone: reading comfort ============
+   Bigger type, more air, and fewer secondary details. Everything trimmed here is one tap away
+   (client sheet, profile, brief), and all of it is still on desktop. */
+@media (max-width:767px){
+  /* type: one step up from the desktop scale */
+  .app [style*="font-size: 12px"]{font-size:13px!important}
+  .app [style*="font-size: 13px"],.today-drawer [style*="font-size: 13px"]{font-size:14px!important;line-height:1.45}
+  .app main [style*="font-size: 14px"],.today-drawer [style*="font-size: 14px"]{font-size:15px!important;line-height:1.5}
+  .app main [style*="font-size: 14.5px"]{font-size:15.5px!important}
+  .app main [style*="font-size: 15px"],.today-drawer [style*="font-size: 15px"]{font-size:16px!important}
+  .crm-row>span::before{font-size:13px!important}
+  .side-nav a{font-size:12px!important}
+
+  /* air: wider gutters, more space between cards and inside them */
+  main>.scroll,main>div:not([class*="glass"]):not([data-layer]){padding-left:20px!important;padding-right:20px!important}
+  main>header{padding-left:20px!important;padding-right:20px!important;padding-top:20px!important;gap:14px!important}
+  .app-flow main>.scroll{gap:24px!important}
+  .comm-grid,.comm-feed,.comm-right{gap:20px!important}
+  .prof-cols,.prof-cols>div{gap:20px!important}
+
+  /* clients: one action per row, and each client card shows only what Remi acts on */
+  main>header .add-client{display:none!important}
+  main>header .btn-ink{flex:1;justify-content:center}
+  [data-layer="needs you today"]>[data-layer="priority item"]{padding:18px 18px!important}
+  [data-layer="stat"]{padding:18px!important}
+  [data-layer="stat"] svg[width="58"]{display:none}
+  .crm-row{grid-template-areas:"client status" "next fu" "goal goal"!important;grid-template-columns:minmax(0,1fr) auto!important;gap:14px 16px!important;padding:18px!important}
+  .crm-row>span:nth-child(1) span[style*="text-overflow"]{display:none!important}
+  .crm-row>span:nth-child(2),.crm-row>span:nth-child(4),.crm-row>span:nth-child(6){display:none!important}
+  .crm-row>span:nth-child(9){justify-self:end;text-align:right}
+  .crm-row>span:nth-child(7)::before{display:none!important}
+  .crm-row>span:nth-child(5)>span:last-child,.crm-row>span:nth-child(9)>span:last-child{display:none}
+
+  /* profile: name, program and actions up top; contact lives behind Message */
+  [data-layer="profile hero"]>div:first-child>div>div:last-child{display:none!important}
+  [data-layer="profile hero"]{padding:20px!important}
+  [data-layer="goal and progress"],[data-layer="energy check-ins"],[data-layer="next session"],[data-layer="follow-up due"],[data-layer="tasks"]{padding:20px!important}
+
+  /* community: the feed first; side stats stay on desktop */
+  [data-layer="this week card"],[data-layer="upcoming card"]{display:none!important}
+  [data-layer="member post"],[data-layer="pinned announcement"],[data-layer="announcement post"]{padding:18px!important;gap:12px!important}
+
+  /* calendar: arrows and the date are enough to move around; no legend in day view */
+  .cal-actions>button{display:none!important}
+  [data-layer="week grid"]:not(.wk) [data-layer="legend"]{display:none!important}
+
+  /* booking: the summary repeats the review step, so phones skip it */
+  .book-grid [data-layer="booking summary"]{display:none!important}
 }
