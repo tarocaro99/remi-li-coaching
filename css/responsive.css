@@ -1,0 +1,286 @@
+/* Remi Li Coaching: responsive layer.
+   Desktop (1180px and up) is the original design and is untouched by this file.
+   Tablet (768 to 1179px): the sidebar becomes an icon rail and wide grids reflow.
+   Phone (up to 767px): a top bar with the logo, a bottom tab bar, one column of cards,
+   and side panels open as bottom sheets.
+   The markup uses inline styles, so overrides here need !important. */
+
+@keyframes sheetUp{from{opacity:0;transform:translateY(40px)}}
+
+/* ============ tablet and phone ============ */
+@media (max-width:1179px){
+  .app{min-width:0!important;min-height:0!important}
+  main>header,main>.scroll,main>div:not([class*="glass"]):not([data-layer]){max-width:none!important}
+
+  /* CRM: needs-you and stats go two-up */
+  [data-layer="stats"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [data-layer="stats"]>[data-layer="stat"]:nth-child(3){border-left:0!important}
+  [data-layer="stats"]>[data-layer="stat"]:nth-child(n+3){border-top:1px solid rgba(47,61,46,.08)}
+
+  /* Community: feed plus a narrow channel column; the right column drops below as a row */
+  .comm-grid{grid-template-columns:220px minmax(0,1fr)!important}
+  .comm-right{grid-column:1 / -1;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+
+  /* Channel: the info panel narrows */
+  [data-layer="channel info panel"]{width:280px!important}
+
+  /* Calendar: the event panel narrows */
+  [data-layer="event side panel"]{width:320px!important}
+
+  /* Booking: the summary drops below the step card */
+  .book-grid{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="booking step card"]{min-height:0!important}
+  [data-layer="booking summary"]{min-height:0!important}
+  [data-layer="booking success"]{min-height:0!important}
+  .book-grid [data-layer="booking summary"] .sum-rows{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}
+}
+
+/* ============ tablet: icon rail ============ */
+@media (min-width:768px) and (max-width:1179px){
+  .side{width:84px!important;padding:18px 12px 16px!important;background:linear-gradient(180deg,#FAFAF8,#F4F5F2)!important}
+  .side-logo{justify-content:center;padding:2px 0 18px!important}
+  .side-word,.side-next,.side-credit,.remi-text,.nav-label{display:none!important}
+  .side-nav a{justify-content:center;padding:10px!important}
+  [data-layer="remi card"]{justify-content:center;padding:6px!important}
+  main>header{padding-left:24px!important;padding-right:24px!important;flex-wrap:wrap}
+  main>.scroll,main>div:not([class*="glass"]):not([data-layer]){padding-left:24px!important;padding-right:24px!important}
+}
+@media (min-width:768px) and (max-width:979px){
+  [data-layer="needs you today"]{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="needs you today"]>[data-layer="priority item"]{border-left:0!important}
+  [data-layer="needs you today"]>[data-layer="priority item"]+[data-layer="priority item"]{border-top:1px solid rgba(47,61,46,.08)}
+  .prof-cols{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="channel info panel"]{display:none!important}
+  .cal-body{flex-direction:column!important;align-items:stretch!important}
+  .cal-body>[data-layer="week grid"]{flex:none!important;height:min(70vh,760px)}
+  [data-layer="event side panel"]{width:auto!important}
+}
+
+/* ============ phone ============ */
+@media (max-width:767px){
+  :root{--tab:calc(66px + env(safe-area-inset-bottom))}
+  html,body{height:100%;overflow:hidden}
+  body{-webkit-text-size-adjust:100%}
+
+  /* app frame: top bar, the screen, bottom tab bar */
+  .app{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top" "main" "nav";height:100dvh!important}
+  .app::before{content:"";grid-area:top;background:rgba(251,252,250,.92);border-bottom:1px solid rgba(47,61,46,.07)}
+  .side{display:contents!important}
+  .side-logo{grid-area:top;align-self:center;justify-self:start;padding:8px 16px!important;gap:8px!important;position:relative;z-index:2}
+  .side-logo svg{width:34px;height:34px}
+  .side-logo .logo{font-size:19px!important}
+  .side-logo .side-word>span:last-child{font-size:8.5px!important;margin-top:3px!important}
+  .side-next,.side-credit,.remi-text{display:none!important}
+  .side-foot{grid-area:top;align-self:center;justify-self:end;margin:0!important;padding-right:12px;z-index:2}
+  [data-layer="remi card"]{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:50%!important}
+  [data-layer="remi card"] img{width:34px!important;height:34px!important;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3px rgba(47,61,46,.12)}
+
+  .side-nav{grid-area:nav;min-height:var(--tab);box-sizing:border-box;flex-direction:row!important;justify-content:space-around;gap:0!important;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(251,252,250,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(47,61,46,.08);position:relative;z-index:50}
+  .side-nav a{flex:1;flex-direction:column;gap:3px!important;padding:4px 0!important;background:none!important;box-shadow:none!important;color:#2F3D2E!important;font-size:12px!important;font-weight:600!important;border-radius:0!important}
+  .side-nav .nav-ic{width:60px;height:32px;align-items:center;justify-content:center;border-radius:999px;transition:background .25s}
+  .side-nav a[aria-current="page"] .nav-ic{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),#2F3D2E;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -8px rgba(47,61,46,.6)}
+  .side-nav a:not([aria-current]) .nav-label{color:#5E6B58}
+
+  main{grid-area:main;height:auto!important;min-height:0}
+
+  /* page header: title on top, actions wrap underneath */
+  main>header{flex-direction:column!important;align-items:stretch!important;padding:16px 16px 10px!important;gap:12px!important}
+  main>header>div{flex-wrap:wrap}
+  main>header h1.h{font-size:28px!important}
+  main>header label.glass{width:auto!important;flex:1 1 100%}
+  main>header .btn-ink{margin-left:auto}
+
+  /* scroll areas: phone gutters, room for the assistant button */
+  main>.scroll,main>div:not([class*="glass"]):not([data-layer]){padding-left:16px!important;padding-right:16px!important}
+  main>.scroll{padding-bottom:88px!important}
+
+  /* list-style screens scroll as one page (header included), so the content gets the whole screen.
+     Screens with their own inner scroll (calendar grid, channel thread) keep the fixed header. */
+  .app-flow main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .app-flow main>.scroll{flex:none!important;overflow:visible!important;min-height:auto!important}
+
+  /* assistant button, panel and toasts float above the tab bar */
+  .fab{position:fixed!important;right:16px!important;bottom:calc(var(--tab) + 14px)!important;width:52px!important;height:52px!important}
+  [data-layer="assistant panel"]{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;bottom:calc(var(--tab) + 78px)!important;max-height:calc(100dvh - var(--tab) - 150px);overflow:auto;animation-name:sheetUp!important}
+  .pop.glass[style*="translateX(-50%)"]{position:fixed!important;bottom:calc(var(--tab) + 22px)!important;max-width:calc(100% - 32px);white-space:normal;text-align:center}
+
+  /* sheets and scrims cover the whole screen, tab bar included */
+  .scrim,[data-layer="add client scrim"]{position:fixed!important;z-index:60!important}
+
+  /* ---------- crm #1 ---------- */
+  main>header [aria-label="Notifications"]+[data-layer="notifications"],[data-layer="notifications"]{position:fixed!important;top:64px!important;left:12px!important;right:12px!important;width:auto!important;max-height:70vh;overflow:auto}
+  [data-layer="needs you today"]{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="needs you today"]>[data-layer="priority item"]{border-left:0!important;padding:14px 16px!important}
+  [data-layer="needs you today"]>[data-layer="priority item"]+[data-layer="priority item"]{border-top:1px solid rgba(47,61,46,.08)}
+  [data-layer="stat"]{padding:14px 16px!important}
+  [data-layer="stat"] .h.num{font-size:26px!important}
+  [data-layer="stat"] svg[width="58"]{width:46px;height:46px}
+  [data-layer="stat"] [aria-label="Last 8 weeks"]{display:none!important}
+
+  /* client table becomes a list of client cards */
+  [data-layer="client table"]>div:first-child{flex-direction:column;align-items:stretch!important;padding:12px!important}
+  [data-layer="client table"]>div:first-child>div{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
+  .crm-sort{display:none}
+  .crm-grid{min-width:0!important}
+  .crm-head{display:none!important}
+  .crm-row{width:100%;box-sizing:border-box!important;align-items:start!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"client client" "prog status" "next fu" "sess rev" "goal goal"!important;gap:12px 14px!important;padding:16px!important;border-bottom:1px solid #EEF2EA!important}
+  .crm-row>span:nth-child(1){grid-area:client}
+  .crm-row>span:nth-child(2){grid-area:prog}
+  .crm-row>span:nth-child(3){grid-area:status;justify-self:end;align-self:start}
+  .crm-row>span:nth-child(4){grid-area:sess}
+  .crm-row>span:nth-child(5){grid-area:next}
+  .crm-row>span:nth-child(6){grid-area:rev;display:flex;flex-direction:column}
+  .crm-row>span:nth-child(7){grid-area:goal}
+  .crm-row>span:nth-child(8){display:none!important}
+  .crm-row>span:nth-child(9){grid-area:fu}
+  .crm-row>span:nth-child(4)::before,.crm-row>span:nth-child(5)::before,.crm-row>span:nth-child(6)::before,.crm-row>span:nth-child(9)::before,.crm-row>span:nth-child(7)::before{display:block;font-size:12px;font-weight:600;color:#5E6B58;margin-bottom:2px}
+  .crm-row>span:nth-child(4)::before{content:"Sessions"}
+  .crm-row>span:nth-child(5)::before{content:"Next session"}
+  .crm-row>span:nth-child(6)::before{content:"Revenue to date"}
+  .crm-row>span:nth-child(9)::before{content:"Follow-up"}
+  .crm-row>span:nth-child(7)::before{content:"Goal";margin-bottom:0}
+
+  /* preview panel and dialogs open as bottom sheets */
+  [data-layer="client preview panel"]{position:fixed!important;top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:88dvh;border-radius:24px 24px 0 0!important;animation-name:sheetUp!important;z-index:61!important;padding-bottom:env(safe-area-inset-bottom)}
+  [data-layer="client preview panel"]>div:last-child{padding:12px 16px!important}
+  [data-layer="add client scrim"]{align-items:flex-end!important}
+  [data-layer="add client"]{width:100%!important;border-radius:24px 24px 0 0!important;max-height:92dvh;overflow:auto;animation-name:sheetUp!important}
+  [data-layer="add client"]>div:nth-child(2){grid-template-columns:minmax(0,1fr)!important;padding:16px!important}
+  [data-layer="add client"]>div:nth-child(2)>label{grid-column:auto!important}
+  [data-layer="add client"]>div:last-child{flex-direction:column;align-items:stretch!important}
+  [data-layer="add client"]>div:last-child>span:last-child{display:grid!important;grid-template-columns:1fr 1.4fr}
+  [data-layer="add client"]>div:last-child .btn{justify-content:center}
+
+  /* ---------- crm profile #1.1 ---------- */
+  main>header:has([data-layer="back link"]){flex-direction:row!important;padding-bottom:4px!important}
+  [data-layer="profile hero"]{flex-direction:column!important;align-items:stretch!important;padding:18px!important;gap:16px!important}
+  [data-layer="profile hero"]>div:first-child{align-items:flex-start!important;gap:14px!important}
+  [data-layer="profile hero"] h1.h{font-size:25px!important}
+  [data-layer="profile hero"]>div:first-child>div>div:last-child{flex-direction:column;align-items:flex-start!important;gap:2px!important}
+  .prof-actions{display:grid!important;grid-template-columns:1fr 1fr;flex:auto!important}
+  .prof-actions .btn{justify-content:center}
+  .prof-actions .btn-ink{grid-column:1 / -1;order:-1}
+  [data-layer="profile tabs"]{align-self:stretch!important}
+  [data-layer="profile tabs"] .btn{flex:1;justify-content:center;padding-left:8px!important;padding-right:8px!important}
+  .prof-cols{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="goal and progress"],[data-layer="energy check-ins"]{padding:18px 16px!important}
+  .trail-wrap{overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+  [data-layer="session trail"]{width:max-content;min-width:100%}
+  [data-layer="quest board summary"]{flex-direction:column;gap:2px!important}
+  [data-layer="quest row"]{grid-template-columns:auto auto minmax(0,1fr)!important;gap:10px 10px!important;padding:14px 16px!important}
+  [data-layer="quest row"]>div:first-child{grid-column:1 / -1}
+  [data-layer="quest row"]>span:last-child{justify-self:end}
+  [data-layer="add note"]{flex-direction:column;align-items:stretch!important}
+  [data-layer="add note"] .btn{justify-content:center}
+
+  /* ---------- comm #2 ---------- */
+  .comm-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+  .comm-left,.comm-right,.comm-feed{display:flex!important;flex-direction:column}
+  .comm-right{grid-column:auto;align-items:stretch!important}
+  [data-layer="members online"]{display:none!important}
+  /* channels become a swipeable row of pills */
+  [data-layer="channels card"]{flex-direction:row!important;overflow-x:auto;scrollbar-width:none;padding:8px!important;gap:6px!important;border-radius:999px!important;margin:0 -4px}
+  [data-layer="channels card"]>h2{display:none}
+  [data-layer="channels card"]>a,[data-layer="channels card"]>button{flex:none!important;padding:6px 12px 6px 8px!important;border-radius:999px!important;white-space:nowrap;gap:6px!important}
+  [data-layer="channels card"] svg{width:20px;height:20px}
+  .comm-grid [data-layer="quest drop card"]{flex-direction:row;align-items:flex-start!important;gap:12px!important;padding:16px!important}
+  .comm-grid [data-layer="quest drop card"]>svg{width:76px;height:76px}
+  .comm-grid [data-layer="quest drop card"] h2{font-size:22px!important}
+  [data-layer="member post"],[data-layer="pinned announcement"],[data-layer="announcement post"],[data-layer="announcement composer"]{padding:14px 16px!important}
+  [data-layer="member post"]>div:last-child{flex-wrap:wrap}
+
+  /* ---------- comm channel #2.1: the thread gets the whole screen ---------- */
+  main>header:has(.chan-actions){flex-direction:row!important;align-items:flex-end!important;flex-wrap:wrap;padding-bottom:8px!important}
+  main>header:has(.chan-actions) h1.h{font-size:24px!important}
+  main>header:has(.chan-actions) .sub{font-size:13px!important}
+  .chan-actions{gap:8px!important;margin-left:auto}
+  .chan-actions [data-layer="member stack"]{display:none!important}
+  .chan-body{padding:0 0 0!important;gap:0!important}
+  [data-layer="channel info panel"]{display:none!important}
+  [data-layer="thread"]{border-radius:20px 20px 0 0!important;border-bottom:0!important}
+  [data-layer="thread"]>.scroll>div{padding:14px 14px 10px!important}
+  [data-layer="message"]{gap:10px!important}
+  [data-layer="message"]>span:first-child{width:32px!important;height:32px!important}
+  [data-layer="message"]>span:first-child img{width:32px!important;height:32px!important}
+  [data-layer="composer"]{margin:0 8px 8px!important;padding:10px 12px!important}
+  [data-layer="composer"]>div:last-child{align-items:flex-end!important}
+  [data-layer="composer"] [data-layer="privacy toggle"] .btn{padding:5px 9px!important}
+  /* the assistant button would cover the Post button here, so it moves up to the header row */
+  main:has([data-layer="composer"]) .fab{bottom:auto!important;top:calc(64px + 14px)!important;width:44px!important;height:44px!important;right:12px!important;display:none!important}
+
+  /* ---------- cal #3: day view on top, the brief or wrap-up underneath ---------- */
+  main>header:has(.cal-actions) .sub{font-size:14px!important}
+  .cal-actions{display:grid!important;grid-template-columns:auto 1fr auto;gap:8px!important}
+  .cal-actions>[data-layer="view toggle"]{grid-column:1}
+  .cal-actions>div:nth-child(2){grid-column:2 / 4;justify-self:end}
+  .cal-actions>div:nth-child(2)>span{min-width:0!important;padding:0 4px}
+  .cal-actions>button{grid-column:1}
+  .cal-actions>[data-layer="book-cal"]{grid-column:2 / 4;justify-content:center;margin-left:0!important}
+  .cal-body{flex-direction:column!important;align-items:stretch!important;padding-bottom:88px!important}
+  .cal-body>[data-layer="week grid"]{flex:none!important;height:62dvh;min-height:420px}
+  [data-layer="week grid"]>div:first-child>div:first-child,[data-layer="week grid"] .scroll>div:first-child{width:46px!important}
+  [data-layer="week grid"] .scroll>div:first-child>div{padding-right:6px!important;font-size:12px!important}
+  [data-layer="legend"]{flex-wrap:wrap;gap:8px 14px!important}
+  [data-layer="event side panel"]{width:auto!important;scroll-margin-top:8px}
+
+  /* week view on a phone: five narrow columns, so labels and badges shrink */
+  .wk>div:first-child>div{flex-direction:column;gap:0!important;padding:6px 0!important}
+  .wk>div:first-child>div>span:first-child{font-size:11px!important}
+  .wk>div:first-child>div>.h{font-size:17px!important}
+  .wk>div:first-child>div>span:last-child:not(.h){display:none}
+  .wk .scroll button{padding:4px 5px!important;border-radius:9px!important}
+  .wk .scroll button span{font-size:11.5px!important}
+  .wk .scroll button>span:not(:first-child){font-size:10.5px!important;padding:1px 5px!important;right:2px!important}
+  .wk [data-layer="now line"] .num{display:none}
+
+  /* ---------- cal booking #3.1 ---------- */
+  [data-layer="step trail"] button>span:last-child{font-size:12px!important}
+  .book-grid{gap:14px!important}
+  [data-layer="booking step card"]>div:first-child{padding:16px 16px 2px!important}
+  [data-layer="booking step card"]>div:first-child h2{font-size:20px!important}
+  [data-layer="booking step card"]>div:nth-child(2){padding:12px 16px 16px!important}
+  .book-clients{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .book-clients>[data-layer="client option"]{display:grid!important;grid-template-columns:42px minmax(0,1fr) auto!important;gap:4px 10px!important;padding:12px!important;align-items:baseline!important}
+  .book-clients>[data-layer="client option"]>span:first-child{grid-column:1 / -1}
+  .book-clients>[data-layer="client option"]>span:nth-child(2){grid-column:2}
+  .book-clients>[data-layer="client option"]>span:nth-child(3){grid-column:3;white-space:nowrap}
+  [data-layer="session option"]{flex-direction:column;align-items:stretch!important}
+  [data-layer="session option"]>div[role="group"]{align-self:flex-start}
+  /* overlap finder: on a phone each day shows only the times that work for both, as tappable pills */
+  .ov-row{grid-template-columns:52px minmax(0,1fr)!important;align-items:start!important;padding:10px 0!important}
+  .ov-row>span:nth-child(2){display:none!important}
+  .ov-row>div{background:none!important}
+  .ov-row>div>span:nth-child(1),.ov-row>div>span:nth-child(2),.ov-row>div>span[aria-hidden]{display:none!important}
+  .ov-row>div>span:nth-child(3){height:auto!important;display:flex;flex-wrap:wrap;gap:6px}
+  .ov-row>div>span:nth-child(3)>span{display:none!important}
+  .ov-row>div>span:nth-child(3)>button{position:static!important;flex:none}
+  .ov-row>div>span:nth-child(3):not(:has(button))::after{content:"No overlap";font-size:13px;color:#5E6B58;line-height:30px}
+  .ov-axis{display:none!important}
+  [data-layer="overlap finder"]>div:nth-child(2)>span:not(:last-child){display:none!important}
+  [data-layer="review card"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .brief-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  [data-layer="booking step card"]>div:last-child{padding:12px 16px!important}
+  .book-hint{display:none}
+  [data-layer="booking success"]{padding:24px 18px!important}
+  [data-layer="booking success"] h2{font-size:23px!important}
+  .next-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding-left:24px}
+  .next-grid>div[aria-hidden]{left:6px!important;right:auto!important;top:6px!important;bottom:6px;border-top:0!important;border-left:2px solid #E1E8DA}
+  .next-grid>div:not([aria-hidden])>span:first-child{position:absolute;left:-24px;top:2px}
+  .next-grid>div:not([aria-hidden])>span:nth-child(2){margin-top:0!important}
+  [data-layer="client snapshot"]{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+  [data-layer="client snapshot"]>div{padding:0!important;border-left:0!important}
+
+  /* ---------- design system #0 ---------- */
+  [data-layer="colour"],[data-layer="type"]{padding:18px 16px!important}
+  [data-layer="colour"]>div,[data-layer="type"]>div{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  [data-layer="colour"]>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (min-width:768px) and (max-width:979px){
+  [data-layer="colour"]>div>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  [data-layer="type"]>div{grid-template-columns:160px minmax(0,1fr)!important}
+  [data-layer="type"]>div>span:last-child:not(:nth-child(2)){grid-column:2}
+}
+@media (min-width:768px) and (max-width:979px){
+  /* info panel is hidden here, so keep the Post button clear of the assistant button */
+  [data-layer="composer"]{margin-right:84px!important}
+}

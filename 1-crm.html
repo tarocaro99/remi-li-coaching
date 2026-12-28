@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="app"></div>
 
 <script type="text/x-template" id="screen">
-<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<div class="app app-flow" style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
 <!-- sidebar (js/components/sidebar.js) -->
 <app-sidebar active="crm"></app-sidebar>
 <main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
@@ -99,16 +100,16 @@
 <button @click="f.pick" class="btn" :style="`padding:7px 12px;font-size:13px;background:${f.bg};color:${f.fg};border:1px solid ${f.bd}`">{{f.label}} <span class="num" style="opacity:.7">{{f.n}}</span></button>
 </template>
 </div>
-<span style="font-size:13px;color:#5E6B58">Sorted by priority</span>
+<span class="crm-sort" style="font-size:13px;color:#5E6B58">Sorted by priority</span>
 </div>
 <!-- crm #1: table body, scrolls sideways on narrow windows so columns never squeeze -->
 <div style="overflow-x:auto;scrollbar-width:thin;scrollbar-color:#D3DCC8 transparent">
-<div style="min-width:1080px">
-<div style="display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;padding:10px 16px;font-size:13px;font-weight:600;color:#5E6B58;background:#FAFBF8;border-bottom:1px solid #EEF2EA">
+<div class="crm-grid" style="min-width:1080px">
+<div class="crm-head" style="display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;padding:10px 16px;font-size:13px;font-weight:600;color:#5E6B58;background:#FAFBF8;border-bottom:1px solid #EEF2EA">
 <span>Client</span><span>Program</span><span>Status</span><span>Sessions</span><span>Next session</span><span>Revenue</span><span>Goal</span><span>Latest note</span><span>Follow-up</span>
 </div>
 <template v-for="(r, r_i) in rows" :key="r_i">
-<button @click="r.open" class="row in" :style="`all:unset;cursor:pointer;display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F4EE;font-size:13px;background:${r.bg};animation-delay:${r.delay}`">
+<button @click="r.open" class="row in crm-row" :style="`all:unset;cursor:pointer;display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F4EE;font-size:13px;background:${r.bg};animation-delay:${r.delay}`">
 <span style="display:flex;align-items:center;gap:10px;min-width:0"><span :style="`width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${r.av};background-image:${r.ph};background-size:cover;background-position:center`">{{r.ini}}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:14px">{{r.name}}</span><span style="color:#5E6B58;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.email}}</span></span></span>
 <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{r.program}}</span><span style="font-size:13px;color:#5E6B58">{{r.price}}</span></span>
 <span><span class="chip" :style="`background:${r.sBg};color:${r.sFg};font-weight:600`">{{r.status}}</span></span>
@@ -129,7 +130,7 @@
 </div>
 
 <template v-if="hasSel">
-<div @click="closeSel" style="position:absolute;inset:0;background:rgba(47,61,46,.12);z-index:19"></div>
+<div @click="closeSel" class="scrim" style="position:absolute;inset:0;background:rgba(47,61,46,.12);z-index:19"></div>
 <!-- crm #1: client preview panel -->
 <aside class="slide glass" data-layer="client preview panel" style="position:absolute;top:16px;right:16px;bottom:16px;width:400px;border-radius:24px;z-index:20;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(250,252,248,.94))">
 <div style="position:relative;padding:20px 20px 16px;border-bottom:1px solid rgba(47,61,46,.08);overflow:hidden">

@@ -1,8 +1,12 @@
 // cal #3 screen: state, data and handlers. The markup lives in ../../3-cal.html.
 import { DCLogic, mount, ICONS } from '../app.js';
 
+// Phones open on the day view; the brief or wrap-up sits under the grid, so tapping a session scrolls to it.
+const PHONE = matchMedia('(max-width: 767px)');
+const revealPanel = () => { if (PHONE.matches) setTimeout(() => document.querySelector('[data-layer="event side panel"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
+
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view:'week', dayI:3, saved:{ marcusMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view: PHONE.matches ? 'day' : 'week', dayI:3, saved:{ marcusMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     // Hour rows stretch with the window: --hr is set in css/app.css.
@@ -75,7 +79,7 @@ class Screen extends DCLogic {
       return { ...e, ...sty, top:`calc(${e.s - 8} * var(--hr) + 1px)`, h:`calc(${e.e - e.s} * var(--hr) - 2px)`, op: e.done ? '.86' : '1', z: sel ? 5 : 2,
         ring: sel ? '0 0 0 2px #2F3D2E,0 8px 18px -8px rgba(47,61,46,.5)' : '0 1px 0 rgba(47,61,46,.04)',
         evening: e.s >= 18, due: pending(e), missed: !!e.missed, next: !!e.next, aria: e.title + ', ' + e.day + ', ' + e.time, layer: e.kind === 'focus' ? 'focus block' : e.kind === 'group' ? 'group event' : 'session event',
-        delay: (e.d * 50) + 'ms', pick: () => { if (e.kind !== 'off') this.setState({ sel: e.id }); } };
+        delay: (e.d * 50) + 'ms', pick: () => { if (e.kind !== 'off') { this.setState({ sel: e.id }); revealPanel(); } } };
     };
     const isDay = st.view === 'day';
     const allDays = W.dn.map(([name, num], i) => { const t = st.wk === 0 && i === 3; return { i, name, num: String(num), today: t, hbg: t ? '#E3F2EF' : 'transparent', c: t ? '#2F6F66' : '#5E6B58', bbg: t ? 'rgba(227,242,239,.38)' : 'transparent', evs: EV.filter(e => e.d === i).map(deco) }; });

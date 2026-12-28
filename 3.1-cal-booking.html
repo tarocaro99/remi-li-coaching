@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="app"></div>
 
 <script type="text/x-template" id="screen">
-<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<div class="app app-flow" style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
 <!-- sidebar (js/components/sidebar.js) -->
 <app-sidebar active="cal"></app-sidebar>
 <main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
@@ -62,7 +63,7 @@
 <!-- cal booking #3.1: what happens next -->
 <div data-layer="what happens next" style="position:relative;align-self:stretch;margin-top:28px;display:flex;flex-direction:column;gap:14px">
 <span style="font-size:15px;font-weight:700">What happens next</span>
-<div style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="next-grid" style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
 <div aria-hidden="true" style="position:absolute;left:6px;right:12%;top:6px;border-top:2px solid #E1E8DA"></div>
 <template v-for="(n, n_i) in nextSteps" :key="n_i">
 <div class="in" :style="`position:relative;display:flex;flex-direction:column;gap:6px;padding-right:12px;animation-delay:${n.d}`">
@@ -94,7 +95,7 @@
 </template>
 
 <template v-if="notBooked">
-<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:stretch">
+<div class="book-grid" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:stretch">
 
 <!-- cal booking #3.1: booking step card -->
 <section class="card" data-layer="booking step card" style="display:flex;flex-direction:column;overflow:hidden;min-height:736px">
@@ -111,7 +112,7 @@
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.magnifyingGlass" tint="#A9D8D0" front="#5E6B58" /></svg>
 <input aria-label="Search clients" placeholder="Search clients or programs" @input="onQ" style="border:0;outline:0;background:transparent;font-size:14px;flex:1;min-width:0">
 </label>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+<div class="book-clients" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
 <template v-for="(c, c_i) in clients" :key="c_i">
 <!-- cal booking #3.1: client option -->
 <button @click="c.pick" :aria-label="`Choose ${c.name}`" :aria-pressed="c.pressed" :class="`card hov ${c.pop}`" data-layer="client option" :style="`all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:${c.bg};border:1px solid ${c.bd};box-shadow:${c.ring}`">
@@ -170,7 +171,7 @@
 </div>
 <div style="display:flex;flex-direction:column">
 <template v-for="(d, d_i) in days" :key="d_i">
-<div style="display:grid;grid-template-columns:64px 40px minmax(0,1fr);gap:0 8px;align-items:center;padding:8px 0;border-top:1px solid #EEF2EA">
+<div class="ov-row" style="display:grid;grid-template-columns:64px 40px minmax(0,1fr);gap:0 8px;align-items:center;padding:8px 0;border-top:1px solid #EEF2EA">
 <span style="display:flex;flex-direction:column"><span style="font-weight:700;font-size:14px">{{d.day}}</span><span class="num" style="font-size:13px;color:#5E6B58">Dec {{d.n}}</span></span>
 <template v-if="d.off">
 <span></span>
@@ -188,7 +189,7 @@
 </template>
 </div>
 </template>
-<div style="display:grid;grid-template-columns:64px 40px minmax(0,1fr);gap:0 8px;border-top:1px solid #EEF2EA;padding-top:6px">
+<div class="ov-axis" style="display:grid;grid-template-columns:64px 40px minmax(0,1fr);gap:0 8px;border-top:1px solid #EEF2EA;padding-top:6px">
 <span></span><span></span>
 <div aria-hidden="true" style="position:relative;height:18px;font-size:13px;color:#5E6B58"><template v-for="(a, a_i) in axis" :key="a_i"><span class="num" :style="`position:absolute;top:0;left:${a.l};transform:translateX(-50%)`">{{a.t}}</span></template></div>
 </div>
@@ -212,7 +213,7 @@
 <!-- cal booking #3.1: session brief -->
 <div class="in" data-layer="session brief" style="padding-top:14px;border-top:1px solid rgba(47,61,46,.08);display:flex;flex-direction:column;gap:10px">
 <span style="font-size:13px;font-weight:600;color:#4F6B35">Brief preview</span>
-<div style="display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:20px">
+<div class="brief-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1.1fr;gap:20px">
 <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;color:#5E6B58">Last time</span><span style="font-size:14px;line-height:1.45">{{cNote}}</span></div>
 <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;color:#5E6B58">Goal</span><span style="font-size:14px;line-height:1.4">{{cGoal}}</span></div>
 <div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:13px;color:#5E6B58">Open follow-up</span><span :style="`font-size:14px;line-height:1.4;color:${fuC}`">{{cFu}}, {{cFuSub}}</span></div>
@@ -226,7 +227,7 @@
 
 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px solid #EEF2EA;background:#FBFCFA">
 <button @click="back" class="btn btn-soft" :style="`opacity:${backOp}`"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path :d="I.caretLeft.f" fill="#2F3D2E" /></svg>Back</button>
-<span style="font-size:13px;color:#5E6B58">{{hint}}</span>
+<span class="book-hint" style="font-size:13px;color:#5E6B58">{{hint}}</span>
 <template v-if="notLast">
 <button @click="cont" :aria-disabled="contDisabled" class="btn btn-ink lg" :style="`opacity:${contOp}`">Continue<svg aria-hidden="true" width="16" height="16" viewBox="0 0 256 256"><path :d="I.caretRight.f" fill="#FFFFFF" /></svg></button>
 </template>

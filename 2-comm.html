@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="app"></div>
 
 <script type="text/x-template" id="screen">
-<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<div class="app app-flow" style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
 <!-- sidebar (js/components/sidebar.js) -->
 <app-sidebar active="comm"></app-sidebar>
 <main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
@@ -36,10 +37,10 @@
 </header>
 
 <div class="scroll" style="position:relative;flex:1;min-height:0;padding:6px 32px 96px">
-<div style="display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:18px;align-items:start">
+<div class="comm-grid" style="display:grid;grid-template-columns:240px minmax(0,1fr) 300px;gap:18px;align-items:start">
 
 <!-- left column -->
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="comm-left" style="display:flex;flex-direction:column;gap:14px">
 <!-- comm #2: channels card -->
 <section class="card in" data-layer="channels card" style="padding:14px 10px;display:flex;flex-direction:column;gap:4px">
 <h2 class="h" style="margin:0 0 6px 8px;font-size:17px">Channels</h2>
@@ -67,7 +68,7 @@
 </div>
 
 <!-- center column -->
-<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div class="comm-feed" style="display:flex;flex-direction:column;gap:16px;min-width:0">
 <template v-if="composeOpen">
 <!-- comm #2: announcement composer -->
 <section class="card pop" data-layer="announcement composer" style="padding:16px 18px;display:flex;flex-direction:column;gap:10px;">
@@ -140,7 +141,7 @@
 </div>
 
 <!-- right column -->
-<div style="display:flex;flex-direction:column;gap:14px">
+<div class="comm-right" style="display:flex;flex-direction:column;gap:14px">
 <!-- comm #2: this week card -->
 <section class="card in" data-layer="this week card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
 <h2 class="h" style="margin:0;font-size:17px">This week</h2>

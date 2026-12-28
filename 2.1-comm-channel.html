@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="app"></div>
 
 <script type="text/x-template" id="screen">
-<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<div class="app" style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
 <!-- sidebar (js/components/sidebar.js) -->
 <app-sidebar active="comm"></app-sidebar>
 <main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
@@ -26,7 +27,7 @@
 <div style="display:flex;flex-direction:column;gap:1px"><h1 class="h" style="margin:0;font-size:32px;line-height:1.1"># after-bedtime</h1><span class="sub" style="font-size:15px;color:#5E6B58">7 members, mostly evenings</span></div>
 </div>
 </div>
-<div style="display:flex;align-items:center;gap:12px">
+<div class="chan-actions" style="display:flex;align-items:center;gap:12px">
 <!-- comm channel #2.1: member stack -->
 <div style="display:flex;align-items:center" data-layer="member stack">
 <template v-for="(s, s_i) in stack" :key="s_i">
@@ -39,7 +40,7 @@
 </div>
 </header>
 
-<div style="position:relative;flex:1;min-height:0;padding:6px 32px 20px;display:flex;gap:18px">
+<div class="chan-body" style="position:relative;flex:1;min-height:0;padding:6px 32px 20px;display:flex;gap:18px">
 
 <!-- comm channel #2.1: thread -->
 <section class="card" data-layer="thread" style="flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;position:relative">

@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&amp;family=Averia+Serif+Libre:wght@400;700&amp;family=Shantell+Sans:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 <div id="app"></div>
 
 <script type="text/x-template" id="screen">
-<div style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
+<div class="app app-flow" style="width:100%;height:100%;min-width:1180px;min-height:680px;display:flex;position:relative;overflow:hidden;background:#FBFCFA;color:#2F3D2E;font-family:'Hanken Grotesk',system-ui,sans-serif">
 <!-- sidebar (js/components/sidebar.js) -->
 <app-sidebar active="crm"></app-sidebar>
 <main style="position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column">
@@ -37,7 +38,7 @@
 <div style="display:flex;align-items:center;gap:20px;font-size:14px;flex-wrap:wrap;color:#2F3D2E"><span>{{p.email}}</span><span class="num">{{p.phone}}</span><span style="color:#5E6B58">{{p.avail}}</span></div>
 </div>
 </div>
-<div style="display:flex;align-items:center;gap:10px;flex:none">
+<div class="prof-actions" style="display:flex;align-items:center;gap:10px;flex:none">
 <!-- crm profile #1.1: message-crm -->
 <button @click="msg" class="btn btn-soft" data-layer="message-crm">Message</button>
 <!-- crm profile #1.1: book-cal -->
@@ -55,7 +56,7 @@
 </div>
 
 <template v-if="isOverview">
-<div class="in" style="flex:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start">
+<div class="in prof-cols" style="flex:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start">
 <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
 <!-- crm profile #1.1: goal and progress -->
 <section class="card" data-layer="goal and progress" style="padding:20px;display:flex;flex-direction:column;gap:18px">
@@ -65,7 +66,7 @@
 <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;color:#5E6B58">Current goal</span><span class="hand" style="font-size:22px">{{p.goal}}</span><span style="font-size:14px;color:#5E6B58">{{p.goalSub}}</span></div>
 </div>
 <!-- crm profile #1.1: session trail -->
-<div data-layer="session trail" style="position:relative;padding-top:2px">
+<div class="trail-wrap"><div data-layer="session trail" style="position:relative;padding-top:2px">
 <div aria-hidden="true" :style="`position:absolute;left:6%;right:6%;top:${trailLong ? 37 : 15}px;border-top:2px dotted #BBD3A0`"></div>
 <div :style="`position:relative;display:grid;grid-template-columns:repeat(${trailN},minmax(0,1fr));gap:2px`">
 <template v-for="(s, s_i) in trail" :key="s_i">
@@ -77,8 +78,8 @@
 </div>
 </template>
 </div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(47,61,46,.08);padding-top:14px">
+</div></div>
+<div class="prof-metrics" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(47,61,46,.08);padding-top:14px">
 <template v-for="(m, m_i) in metrics" :key="m_i">
 <!-- crm profile #1.1: metric -->
 <div :style="`display:flex;flex-direction:column;gap:2px;border-left:${m.bl};padding-left:${m.pl}`" data-layer="metric"><span style="font-size:13px;color:#5E6B58">{{m.label}}</span><span class="num h" style="font-size:20px">{{m.value}}</span><span :style="`font-size:13px;color:${m.sc};font-weight:${m.sw}`">{{m.sub}}</span></div>
