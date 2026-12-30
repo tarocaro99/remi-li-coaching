@@ -434,3 +434,13 @@ html[data-device="android"]{--st:36px;--sb:24px}
 
 /* Remi's menu drops down from the photo in the phone top bar */
 @media (max-width:767px){ .remi-menu{bottom:auto;top:calc(100% + 8px);left:auto;right:0} }
+
+/* calendar year view on phones: two months a row, bigger days */
+@media (max-width:767px){
+  .year-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px 16px!important}
+  [data-layer="year view"]{padding:16px!important;overflow:visible}
+  .yday{font-size:12px!important}
+  .year-head>div:first-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px!important;width:100%}
+  .year-head .h.num{font-size:21px!important}
+}
+@media (min-width:768px) and (max-width:979px){ .year-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important} }

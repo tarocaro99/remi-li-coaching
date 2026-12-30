@@ -5,8 +5,66 @@ import { DCLogic, mount, ICONS } from '../app.js';
 const PHONE = matchMedia('(max-width: 767px)');
 const revealPanel = () => { if (PHONE.matches) setTimeout(() => document.querySelector('[data-layer="event side panel"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
+
+// Year view. Sample history: Remi opened the practice in March 2024, so earlier years are empty.
+// Sessions per day come from a fixed pattern (no randomness, so the numbers stay put between visits).
+// Today is Thu Dec 17, 2026. Only Dec 7 to 23, 2026 has full detail; tapping a day there opens it.
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const OPEN = new Date(2024, 2, 4), TODAY = new Date(2026, 11, 17), LAST_BOOKED = new Date(2027, 2, 31);
+const DETAIL = { '2026-12-7': [-1, 0], '2026-12-8': [-1, 1], '2026-12-9': [-1, 2], '2026-12-10': [-1, 3], '2026-12-11': [-1, 4],
+  '2026-12-14': [0, 0], '2026-12-15': [0, 1], '2026-12-16': [0, 2], '2026-12-17': [0, 3], '2026-12-18': [0, 4],
+  '2026-12-21': [1, 0], '2026-12-22': [1, 1], '2026-12-23': [1, 2] };
+const EVENTS = { '2027-2-6': 'The Big Detour weekend', '2027-2-7': 'The Big Detour weekend', '2027-2-8': 'The Big Detour weekend',
+  '2026-10-17': 'Cohort 3 picnic', '2026-6-13': 'Table for One supper club', '2025-9-20': 'Cohort 2 hike', '2025-4-12': 'Cohort 1 wrap party' };
+const NAMED = { '2027-1-5': 'Shun restarts Outside Voice', '2026-12-21': 'Marisol’s intake, 9 AM' };
+const SCALE = ['#F1F4EE', '#DCE8CF', '#BBD3A0', '#8FAE6B', '#4F6B35'];
+const sessionsOn = (dt) => {
+  const wd = dt.getDay(), m = dt.getMonth(), d = dt.getDate(), y = dt.getFullYear();
+  if (dt < OPEN || wd === 0 || wd === 6) return 0;
+  if ((m === 11 && d >= 24) || (m === 0 && d === 1)) return 0;
+  if (dt > LAST_BOOKED) return 0;
+  const h = (y * 372 + m * 31 + d * 7) % 11;
+  if (dt > TODAY) return h % 4 === 0 ? 1 : 0;           // the future only holds what is already booked
+  const ramp = y === 2024 ? 0.5 : y === 2025 ? 0.8 : 1;  // the practice grew year on year
+  return Math.min(4, Math.round((h % 5) * ramp));
+};
+function yearVals(year, open, toast, real) {
+  const key = (y, m, d) => y + '-' + (m + 1) + '-' + d;
+  let total = 0, busiest = ['', 0], evs = 0;
+  const months = MONTHS.map((name, m) => {
+    const first = new Date(year, m, 1), len = new Date(year, m + 1, 0).getDate();
+    const lead = (first.getDay() + 6) % 7; // weeks start on Monday
+    let count = 0;
+    const days = Array.from({ length: lead }, () => ({ n: '' }));
+    for (let d = 1; d <= len; d++) {
+      const dt = new Date(year, m, d), k = key(year, m, d), det = DETAIL[k], n = det ? Math.min(4, real(det[0], det[1])) : sessionsOn(dt), ev = EVENTS[k];
+      const isToday = dt.getTime() === TODAY.getTime();
+      count += n; if (ev) evs++;
+      const label = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      const what = (ev ? ev + '. ' : '') + (NAMED[k] ? NAMED[k] + '. ' : '') + (n ? n + (n === 1 ? ' session' : ' sessions') : 'No sessions');
+      days.push({ n: String(d), ev: !!ev, bg: SCALE[n], fg: n >= 3 ? '#FFFFFF' : '#2F3D2E',
+        ring: isToday ? '0 0 0 2px #2F3D2E' : (det ? 'inset 0 0 0 1px rgba(47,61,46,.25)' : 'none'),
+        aria: label + ', ' + what + (isToday ? ', today' : ''),
+        pick: () => { if (det) open(det[0], det[1]); else toast(label + ': ' + what + (dt < TODAY && n ? '. Notes are in each client’s timeline' : '')); } });
+    }
+    total += count; if (count > busiest[1]) busiest = [name, count];
+    return { name, count: count ? String(count) : '', days };
+  });
+  const yearsIn = year - 2024;
+  return {
+    months, scale: SCALE, wd: ['M','T','W','T','F','S','S'],
+    note: year < 2024 ? 'Before the practice opened in March 2024.' : year > 2027 ? 'Nothing booked this far ahead yet.' : year === 2027 ? 'Only sessions already booked show up here.' : '',
+    stats: total ? [
+      { label: year > 2026 ? 'Booked so far' : 'Sessions', value: String(total) },
+      { label: 'Busiest month', value: busiest[0] },
+      { label: 'Group events', value: String(evs) },
+      { label: 'Year in practice', value: yearsIn >= 0 ? String(yearsIn + 1) : '' }
+    ].filter(k => k.value && k.value !== '0') : []
+  };
+}
+
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view: PHONE.matches ? 'day' : 'week', dayI:3, saved:{ glennMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { sel:'tanvi', wk:0, view: PHONE.matches ? 'day' : 'week', yr:2026, dayI:3, saved:{ glennMon:true, elaine:true, bea:true }, notes:{}, energy:{}, size:{}, noSend:{}, chk:{}, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     // Hour rows stretch with the window: --hr is set in css/app.css.
@@ -81,13 +139,14 @@ class Screen extends DCLogic {
         evening: e.s >= 18, due: pending(e), missed: !!e.missed, next: !!e.next, aria: e.title + ', ' + e.day + ', ' + e.time, layer: e.kind === 'focus' ? 'focus block' : e.kind === 'group' ? 'group event' : 'session event',
         delay: (e.d * 50) + 'ms', pick: () => { if (e.kind !== 'off') { this.setState({ sel: e.id }); revealPanel(); } } };
     };
-    const isDay = st.view === 'day';
+    const isDay = st.view === 'day', isYear = st.view === 'year', isWeek = !isDay && !isYear;
     const allDays = W.dn.map(([name, num], i) => { const t = st.wk === 0 && i === 3; return { i, name, num: String(num), today: t, hbg: t ? '#E3F2EF' : 'transparent', c: t ? '#2F6F66' : '#5E6B58', bbg: t ? 'rgba(227,242,239,.38)' : 'transparent', evs: EV.filter(e => e.d === i).map(deco) }; });
     const days = isDay ? [allDays[st.dayI]] : allDays;
     const FULL = { Mon:'Monday', Tue:'Tuesday', Wed:'Wednesday', Thu:'Thursday', Fri:'Friday' };
     const dd = W.dn[st.dayI];
     const firstOf = (k) => { const l = WK[String(k)].ev; const o = l.find(e => e.next) || l.find(e => e.kind === 'one') || l[0]; return o.id; };
     const step = (dir) => {
+      if (isYear) { this.setState({ yr: st.yr + dir }); return; }
       if (!isDay) { const k = Math.max(-1, Math.min(1, st.wk + dir)); if (k === st.wk) { toastIt(dir < 0 ? 'Older weeks live in each client’s timeline' : 'Nothing booked past Christmas yet'); return; } this.setState({ wk: k, sel: firstOf(k) }); return; }
       let k = st.wk, d = st.dayI + dir;
       if (d < 0) { if (k === -1) return; k -= 1; d = 4; } else if (d > 4) { if (k === 1) return; k += 1; d = 0; }
@@ -135,11 +194,15 @@ class Screen extends DCLogic {
       ai: this.aiVals(ai, 'Message your assistant'),
       days, hours, nowTop: `calc(${14 + 40 / 60 - 8} * var(--hr))`, sel, w,
       prevWeek: () => step(-1), nextWeek: () => step(1),
-      goToday: () => this.setState({ wk: 0, dayI: 3, sel: 'tanvi' }),
+      isYear, notYear: !isYear, yr: yearVals(st.yr, (wk, d) => this.setState({ view: PHONE.matches ? 'day' : 'week', wk, dayI: d, sel: firstOf(wk) }), toastIt,
+        (wk, d) => WK[String(wk)].ev.filter(e => e.d === d && (e.kind === 'one' || e.kind === 'group')).length),
+      viewYear: () => this.setState({ view: 'year' }),
+      yearOn: String(isYear), yearBg: isYear ? '#2F3D2E' : 'transparent', yearFg: isYear ? '#FFFFFF' : '#5E6B58',
+      goToday: () => this.setState({ wk: 0, dayI: 3, sel: 'tanvi', yr: 2026, view: isYear ? 'year' : st.view }),
       viewDay: () => this.setState({ view: 'day', dayI: cur.d != null ? cur.d : 3 }), viewWeek: () => this.setState({ view: 'week' }),
-      dayOn: String(isDay), weekOn: String(!isDay), dayBg: isDay ? '#2F3D2E' : 'transparent', dayFg: isDay ? '#FFFFFF' : '#5E6B58', weekBg: isDay ? 'transparent' : '#2F3D2E', weekFg: isDay ? '#5E6B58' : '#FFFFFF',
-      prevLabel: isDay ? 'Previous day' : 'Previous week', nextLabel: isDay ? 'Next day' : 'Next week',
-      rangeShort: isDay ? dd[0] + ', Dec ' + dd[1] : W.short, rangeLong: isDay ? FULL[dd[0]] + ', December ' + dd[1] : W.long,
+      dayOn: String(isDay), weekOn: String(isWeek), dayBg: isDay ? '#2F3D2E' : 'transparent', dayFg: isDay ? '#FFFFFF' : '#5E6B58', weekBg: isWeek ? '#2F3D2E' : 'transparent', weekFg: isWeek ? '#FFFFFF' : '#5E6B58',
+      prevLabel: isYear ? 'Previous year' : isDay ? 'Previous day' : 'Previous week', nextLabel: isYear ? 'Next year' : isDay ? 'Next day' : 'Next week',
+      rangeShort: isYear ? String(st.yr) : isDay ? dd[0] + ', Dec ' + dd[1] : W.short, rangeLong: isYear ? st.yr + ' at a glance' : isDay ? FULL[dd[0]] + ', December ' + dd[1] : W.long,
       startLabel: cur.next ? 'Start session' : 'Send reminder',
       startSession: () => toastIt(cur.next ? 'Opening the session room for ' + (cur.title || 'your client') : 'Reminder sent to ' + (cur.title || 'your client'))
     };

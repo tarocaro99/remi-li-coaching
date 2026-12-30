@@ -37,6 +37,7 @@
 <div class="glass" data-layer="view toggle" style="display:flex;border-radius:999px;padding:3px;gap:2px">
 <button @click="viewDay" class="btn" aria-label="Day view" :aria-pressed="dayOn" :style="`padding:7px 16px;font-size:13px;background:${dayBg};color:${dayFg}`">Day</button>
 <button @click="viewWeek" class="btn" aria-label="Week view" :aria-pressed="weekOn" :style="`padding:7px 16px;font-size:13px;background:${weekBg};color:${weekFg}`">Week</button>
+<button @click="viewYear" class="btn" aria-label="Year view" :aria-pressed="yearOn" :style="`padding:7px 16px;font-size:13px;background:${yearBg};color:${yearFg}`">Year</button>
 </div>
 <div style="display:flex;align-items:center;gap:6px">
 <button @click="prevWeek" class="btn btn-soft" :aria-label="prevLabel" style="padding:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><frost-icon :ic="I.caretLeft" tint="#A9D8D0" front="#2F3D2E" /></svg></button>
@@ -51,6 +52,7 @@
 
 <div class="scroll cal-body" style="position:relative;flex:1;min-height:0;padding:6px 32px 24px;display:flex;gap:16px;align-items:flex-start">
 
+<template v-if="notYear">
 <!-- cal #3: week grid -->
 <section :class="`card in ${weekOn === 'true' ? 'wk' : ''}`" data-layer="week grid" style="flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;overflow:hidden">
 <div style="display:flex;border-bottom:1px solid #EEF2EA">
@@ -192,6 +194,35 @@
 </template>
 
 </aside>
+</template>
+
+<!-- cal #3: year view. Twelve months at a glance; shading shows how many sessions a day held.
+     Arrows move between years; tapping a day in a week with full detail opens that week. -->
+<template v-if="isYear">
+<section class="card in" data-layer="year view" style="flex:1;min-width:0;align-self:stretch;padding:20px 22px 22px;display:flex;flex-direction:column;gap:18px">
+<div class="year-head" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
+<div style="display:flex;gap:28px;flex-wrap:wrap">
+<template v-for="(k, k_i) in yr.stats" :key="k_i"><span style="display:flex;flex-direction:column"><span style="font-size:13px;color:#5E6B58">{{k.label}}</span><span class="h num" style="font-size:24px;line-height:1.2">{{k.value}}</span></span></template>
+</div>
+<span style="display:flex;align-items:center;gap:6px;font-size:13px;color:#5E6B58">Fewer<template v-for="(c, c_i) in yr.scale" :key="c_i"><span :style="`width:12px;height:12px;border-radius:3px;background:${c}`"></span></template>More<span style="width:12px;height:12px;border-radius:50%;background:#E58BA6;margin-left:10px"></span>Group event</span>
+</div>
+<template v-if="yr.note"><p style="margin:0;font-size:14px;color:#5E6B58">{{yr.note}}</p></template>
+<div class="year-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 26px">
+<template v-for="(m, m_i) in yr.months" :key="m_i">
+<div data-layer="month" style="display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700;font-size:15px">{{m.name}}</span><span class="num" style="font-size:13px;color:#5E6B58">{{m.count}}</span></span>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px">
+<template v-for="(w, w_i) in yr.wd" :key="'w' + w_i"><span style="font-size:11px;color:#8A9585;text-align:center">{{w}}</span></template>
+<template v-for="(d, d_i) in m.days" :key="d_i">
+<button v-if="d.n" @click="d.pick" class="yday" :aria-label="d.aria" :style="`background:${d.bg};color:${d.fg};box-shadow:${d.ring}`">{{d.n}}<span v-if="d.ev" class="yev" aria-hidden="true"></span></button>
+<span v-else></span>
+</template>
+</div>
+</div>
+</template>
+</div>
+</section>
+</template>
 </div>
 
 <!-- assistant button, panel and toast (js/components/assistant.js) -->
