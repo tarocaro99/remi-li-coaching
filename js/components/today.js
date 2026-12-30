@@ -35,6 +35,8 @@ function load() {
 }
 
 export const today = reactive({ items: load(), open: false, draft: '' });
+// another window of the site (the phone frame, another tab) changed the list
+window.addEventListener('storage', (e) => { if (e.key === KEY) today.items = load(); });
 watch(() => today.items, v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage off */ } }, { deep: true });
 
 const api = {

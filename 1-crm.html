@@ -111,11 +111,11 @@
 <!-- crm #1: table body, scrolls sideways on narrow windows so columns never squeeze -->
 <div style="overflow-x:auto;scrollbar-width:thin;scrollbar-color:#D3DCC8 transparent">
 <div class="crm-grid" style="min-width:1080px">
-<div class="crm-head" style="display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;padding:10px 16px;font-size:13px;font-weight:600;color:#5E6B58;background:#FAFBF8;border-bottom:1px solid #EEF2EA">
+<div class="crm-head" style="display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,.65fr) minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.8fr);gap:12px;padding:10px 16px;font-size:13px;font-weight:600;color:#5E6B58;background:#FAFBF8;border-bottom:1px solid #EEF2EA">
 <span>Client</span><span>Program</span><span>Status</span><span>Sessions</span><span>Next session</span><span>Revenue</span><span>Goal</span><span>Latest note</span><span>Follow-up</span>
 </div>
 <template v-for="(r, r_i) in rows" :key="r_i">
-<button @click="r.open" class="row in crm-row" :style="`all:unset;cursor:pointer;display:grid;grid-template-columns:1.55fr 1.05fr .9fr .95fr 1fr .65fr 1.25fr 1.35fr .8fr;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F4EE;font-size:13px;background:${r.bg};animation-delay:${r.delay}`">
+<button @click="r.open" class="row in crm-row" :style="`all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.95fr) minmax(0,1fr) minmax(0,.65fr) minmax(0,1.25fr) minmax(0,1.35fr) minmax(0,.8fr);gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #F1F4EE;font-size:13px;background:${r.bg};animation-delay:${r.delay}`">
 <span style="display:flex;align-items:center;gap:10px;min-width:0"><span :style="`width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:${r.av};background-image:${r.ph};background-size:cover;background-position:center`">{{r.ini}}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-weight:600;font-size:14px">{{r.name}}</span><span style="color:#5E6B58;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{r.email}}</span></span></span>
 <span style="display:flex;flex-direction:column"><span style="font-weight:500">{{r.program}}</span><span style="font-size:13px;color:#5E6B58">{{r.price}}</span></span>
 <span><span class="chip" :style="`background:${r.sBg};color:${r.sFg};font-weight:600`">{{r.status}}</span></span>

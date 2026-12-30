@@ -98,7 +98,7 @@ function withPhotos(o, depth = 0) {
   if (Array.isArray(o)) { o.forEach(x => withPhotos(x, depth + 1)); return o; }
   if (typeof o.ini === 'string') {
     if (o._ini === undefined) o._ini = o.ini;
-    const id = CLIENTS[o._ini];
+    const id = o.own ? null : CLIENTS[o._ini]; // clients Remi added have no photo or profile yet
     const src = id ? `assets/p/${id}.jpg` : (o._ini === 'RL' || o._ini === 'YO') ? 'assets/remi.jpg' : null;
     o.ph = src ? `url(${src})` : 'none';
     o.ini = src ? '' : o._ini;

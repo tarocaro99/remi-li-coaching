@@ -126,3 +126,4 @@ main>header,main>.scroll,main>div:not([class*="glass"]):not([data-layer]){width:
 .yev{position:absolute;right:2px;top:2px;width:5px;height:5px;border-radius:50%;background:#E58BA6}
 [data-layer="year view"]{overflow-y:auto}
 @media (max-width:1365px){ .year-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important} }
+.crm-row{width:100%!important;box-sizing:border-box!important}

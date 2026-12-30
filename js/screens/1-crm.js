@@ -1,9 +1,10 @@
 // crm #1 screen: state, data and handlers. The markup lives in ../../1-crm.html.
 import { DCLogic, mount, ICONS } from '../app.js';
+import { newClients } from '../clients.js';
 
 class Screen extends DCLogic {
   get overlayKeys() { return ['aiOpen', 'sel', 'add', 'bell']; }
-  constructor(p){ super(p); this.state = { filter:'all', q:'', sel:null, bell:false, read:false, add:false, nf:{ name:'', email:'', phone:'', prog:'map', src:'' }, added:[], msgFor:null, aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { filter:'all', q:'', sel:null, bell:false, read:false, add:false, nf:{ name:'', email:'', phone:'', prog:'map', src:'' }, msgFor:null, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     const ROSE = '#B23A62';
@@ -21,7 +22,9 @@ class Screen extends DCLogic {
     ];
     const st = this.state;
     const PR = { map:['The Map Room','Intake, $150',1,'$150'], bedtime:['After Bedtime','8 weeks, $420',8,'$420'], slow:['Slow Burn Reset','4 weeks, $380',4,'$380'], table:['Table for One','4 weeks, $240',4,'$240'], twist:['Plot Twist','12 weeks, $1,800',12,'$0'], bloomer:['Late Bloomer','10 weeks, $1,200',10,'$0'] };
-    C.push(...st.added);
+    // clients added on any screen (saved in the browser, so they stay after a refresh)
+    const byName = Object.fromEntries(Object.values(PR).map(p => [p[0], p]));
+    C.unshift(...newClients.all().slice().reverse().map(r => { const pr = byName[r.program] || PR.map; return { own: true, id: r.id, booked: r.next ? '1' : '0', ini: r.ini, name: r.name, email: r.email || 'No email yet', phone: r.phone || 'No phone yet', program: pr[0], price: pr[1], status:'New', kind:'new', done:0, total: pr[2], next: r.next || 'Not booked', nextSub: r.nextSub || 'Book an intake', rev: r.next ? pr[3] : '$0', goal:'Set at intake', pct:0, note: r.src ? r.src.toLowerCase() : 'added today', fu:'Dec 18', fuSub:'Send welcome', over:false, tags:['new'], hours:'0 h', av:'#E8F0DD' }; }));
     const S = { nudge:['#FBECEF',ROSE], active:['#E8F0DD','#3F5A2A'], new:['#EEF3FC','#3F5A9A'], paused:['#EDF0F1','#4A5A60'], past:['#EEF1EA','#4F5B4A'] };
     const F = [ ['all','All',null], ['nudge','Needs a nudge','nudge'], ['active','Active','active'], ['new','New','new'], ['paused','Paused','paused'], ['past','Past','past'] ];
     const q = (this.state.q || '').toLowerCase();
@@ -80,8 +83,8 @@ class Screen extends DCLogic {
       saveAdd: () => {
         const nm = st.nf.name.trim(); if (!nm) return;
         const pr = PR[st.nf.prog], parts = nm.split(/\s+/), ini = ((parts[0] || '')[0] + ((parts[1] || '')[0] || '')).toUpperCase();
-        const row = { id: 'new' + st.added.length, booked:'0', ini, name: nm, email: st.nf.email || 'No email yet', phone: st.nf.phone || 'No phone yet', program: pr[0], price: pr[1], status:'New', kind:'new', done:0, total: pr[2], next:'Not booked', nextSub:'Book an intake', rev: pr[3], goal:'Set at intake', pct:0, note: st.nf.src ? st.nf.src.toLowerCase() : 'added today', fu:'Dec 18', fuSub:'Send welcome', over:false, tags:['new'] };
-        this.setState({ added: [...st.added, row], add: false, filter: 'all', nf: { name:'', email:'', phone:'', prog:'map', src:'' } });
+        newClients.add({ name: nm, email: st.nf.email, phone: st.nf.phone, program: pr[0], src: st.nf.src });
+        this.setState({ add: false, filter: 'all', nf: { name:'', email:'', phone:'', prog:'map', src:'' } });
         this.toast(parts[0] + ' added. Welcome email drafted for your review');
       }
     };

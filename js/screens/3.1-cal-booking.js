@@ -1,8 +1,9 @@
 // cal booking #3.1 screen: state, data and handlers. The markup lives in ../../3.1-cal-booking.html.
 import { DCLogic, mount, ICONS } from '../app.js';
+import { newClients } from '../clients.js';
 
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { step:1, client:'dana', type:null, mode:'video', brief:true, slot:null, daytime:false, invite:true, prep:true, booked:false, q:'', c0:'dana', added:[], ncOpen:false, ncName:'', ncEmail:'', ncProg:'map', aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { step:1, client:'dana', type:null, mode:'video', brief:true, slot:null, daytime:false, invite:true, prep:true, booked:false, q:'', c0:'dana', ncOpen:false, ncName:'', ncEmail:'', ncProg:'map', aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     const ROSE = '#B23A62';
@@ -21,7 +22,8 @@ class Screen extends DCLogic {
     ];
     // clients Remi adds here, mid-booking, join the list (and get a first session as intake)
     const PROGS = { map:['The Map Room', 4], bed:['After Bedtime', 8], slow:['Slow Burn Reset', 4], table:['Table for One', 4], plot:['Plot Twist', 12] };
-    C.push(...st.added);
+    const progTotal = Object.fromEntries(Object.values(PROGS));
+    C.unshift(...newClients.all().slice().reverse().map(r => ({ own: true, id: r.id, pr:'their', ini: r.ini, name: r.name, first: r.first, email: r.email || 'No email yet', program: r.program, tags:['new client', r.next ? 'intake booked' : 'first session'], total: progTotal[r.program] || 4, done:0, evening:false, goal:'Set at the first session', pct:0, note:'New client. The first session is intake: goals, an energy map and a first Micro quest.', fu:'Welcome email', fuSub:'Goes out with the invite', over:false, av:'#E8F0DD' })));
     const T = [
       { id:'coach', title:'1:1 coaching', min:60, desc:'Deep work on your goal, with a fresh quest at the end', ...I.usersThree, tint:'#BBD3A0', tile:'#F1F6EA', where:null },
       { id:'quick', title:'Quick check-in', min:20, desc:'A short video catch-up to keep momentum between sessions', ...I.lightning, tint:'#B9CCF2', tile:'#EEF3FC', where:'Video call' },
@@ -146,10 +148,9 @@ class Screen extends DCLogic {
       saveNew: () => {
         const name = st.ncName.trim(), email = st.ncEmail.trim();
         if (!name || !/.+@.+\..+/.test(email)) return;
-        const parts = name.split(/\s+/), [prog, total] = PROGS[st.ncProg];
-        const id = 'new' + (st.added.length + 1);
-        const c = { id, pr:'their', ini: (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name, first: parts[0], email, program: prog, tags:['new client','first session'], total, done:0, evening:false, goal:'Set at the first session', pct:0, note:'New client. The first session is intake: goals, an energy map and a first Micro quest.', fu:'Welcome email', fuSub:'Goes out with the invite', over:false, av:'#E8F0DD' };
-        this.setState({ added: [...st.added, c], client: id, slot: null, ncOpen: false, ncName: '', ncEmail: '', q: '' });
+        const parts = name.split(/\s+/), [prog] = PROGS[st.ncProg];
+        const rec = newClients.add({ name, email, program: prog });
+        this.setState({ client: rec.id, slot: null, ncOpen: false, ncName: '', ncEmail: '', q: '' });
         this.toast(parts[0] + ' added to your clients');
       },
       types, briefOn: st.brief, briefBg: st.brief ? '#4F6B35' : '#D3DCC8', briefLeft: st.brief ? '23px' : '3px', toggleBrief: () => this.setState({ brief: !st.brief }),
@@ -164,7 +165,7 @@ class Screen extends DCLogic {
       backOp: step === 1 ? '.4' : '1', contOp: canGo ? '1' : '.4', contDisabled: String(!canGo),
       back: () => { if (step > 1) this.setState({ step: step - 1 }); },
       cont: () => { if (canGo && step < 4) this.setState({ step: step + 1 }); },
-      confirm: () => { this.setState({ booked: true }); this.toast('Booked ' + cl.first); },
+      confirm: () => { if (curSlot && newClients.all().some(r => r.id === cl.id)) newClients.book(cl.id, curSlot.d.day + ', ' + slotTime, ty ? ty.title : 'Intake'); this.setState({ booked: true }); this.toast('Booked ' + cl.first); },
       sumRows, pkgDots, pkgLabel: left === 0 ? 'Finished, ' + cl.total + ' of ' + cl.total : left + ' of ' + cl.total + ' left', pkgPct: Math.round(100 * (cl.total - left) / cl.total) + '%',
       bookedLine: cl.name + ', ' + slotDate + ' at ' + slotTime,
       doneLines, nextSteps,
