@@ -74,3 +74,47 @@ html,body{height:100%}
 :root{--hr:clamp(56px,calc((100vh - 250px) / 13),96px)}
 /* very wide screens: keep the content at a readable width, centred beside the sidebar */
 main>header,main>.scroll,main>div:not([class*="glass"]):not([data-layer]){width:100%;max-width:1680px;margin-inline:auto}
+
+/* wide screens: the assistant button and panel stay beside the centred content, not in the window corner */
+@media (min-width:1180px){
+  .fab{right:max(28px,calc((100vw - 256px - 1680px) / 2 + 28px))}
+  [data-layer="assistant panel"]{right:max(28px,calc((100vw - 256px - 1680px) / 2 + 28px))!important}
+}
+
+/* the client panel ends above the assistant button instead of running under it */
+@media (min-width:768px){
+  [data-layer="client preview panel"]{bottom:96px!important}
+}
+
+/* calendar events: the status badge (Up next, Wrap-up due, Missed) sits inside the event.
+   Day view: beside the name. Week view: under the name, in place of the time (the grid shows the time). */
+[data-layer="week grid"] button.in>span[style*="position: absolute"]{position:static!important;flex:none;align-self:flex-start;font-size:12px!important;padding:1px 7px!important;line-height:1.35}
+[data-layer="week grid"].wk button.in{flex-wrap:wrap!important;align-content:flex-start!important;row-gap:3px!important}
+[data-layer="week grid"].wk button.in>span:first-child{flex-basis:100%!important}
+[data-layer="week grid"].wk button.in:has(>span[style*="position: absolute"])>span:first-child>span:last-child{display:none!important}
+
+/* Remi's menu: design system and the mobile layout */
+.remi-menu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:40;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:16px;background:rgba(255,255,255,.97)!important;box-shadow:0 18px 40px -16px rgba(31,40,33,.35),0 0 0 1px rgba(47,61,46,.06)}
+.remi-menu a,.remi-menu button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;color:#2F3D2E;cursor:pointer;white-space:nowrap}
+.remi-menu a:hover,.remi-menu button:hover,.remi-menu a[aria-current="page"]{background:#EEF4E6}
+.remi-menu a:focus-visible,.remi-menu button:focus-visible{outline:2px solid #4F6B35;outline-offset:-2px}
+@media (max-width:1179px){ .remi-mobile{display:none!important} .remi-menu{right:auto;min-width:200px} }
+
+/* mobile layout (js/components/device-preview.js): one phone on black */
+.device-scrim{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;padding:18px 24px;gap:16px;background:#000;animation:pop .3s cubic-bezier(.2,1,.4,1) both;overflow:hidden}
+.device-bar{display:flex;align-items:center;gap:12px;flex:none;align-self:stretch;justify-content:flex-start}
+.device-back{gap:8px;padding:9px 16px!important;font-size:14px;font-weight:600;color:#FFFFFF!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.16)!important}
+.device-back:hover{background:rgba(255,255,255,.18)!important}
+.device-frame{position:relative;flex:none;box-sizing:border-box;background:#1B1D1C;box-shadow:0 0 0 1.5px #3A3D3B inset,0 0 0 1px #2A2C2B}
+.device-frame iframe{display:block;border:0;background:#FBFCFA}
+.device-island{position:absolute;top:23px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000;pointer-events:none}
+.device-status{position:absolute;top:12px;left:12px;right:12px;height:59px;display:flex;align-items:center;justify-content:space-between;padding:0 34px 0 50px;font:600 16px/1 system-ui,-apple-system,sans-serif;color:#2F3D2E;pointer-events:none;z-index:2}
+.device-status-ic{display:flex;gap:6px;align-items:center}
+.device-status-ic svg{fill:currentColor}
+.device-home{position:absolute;bottom:20px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#2F3D2E;pointer-events:none;z-index:2}
+[data-layer="priority item"] .btn{flex-shrink:0}
+
+/* assistant drafts are editable: the text reads as the draft, and shows a field outline on hover and while typing */
+.ai-draft{font:inherit;color:#2F3D2E;animation-fill-mode:backwards!important;overflow:auto!important;field-sizing:content;min-height:4.5em}
+.ai-draft:hover{border-color:#E1E8DA!important}
+.ai-draft:focus{border-color:#8FAE6B!important;background:#FFFFFF!important}

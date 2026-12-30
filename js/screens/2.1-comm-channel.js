@@ -2,7 +2,8 @@
 import { DCLogic, mount, ICONS } from '../app.js';
 
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { draft:'', priv:'public', posts:[], rx:{}, lastRx:null, joined:false, attached:false, replyTo:null, aiOpen:false, aiPick:null, aiToast:null }; }
+  get overlayKeys() { return ['aiOpen', 'infoOpen']; }
+  constructor(p){ super(p); this.state = { draft:'', priv:'public', posts:[], rx:{}, lastRx:null, joined:false, attached:false, replyTo:null, infoOpen:false, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     const st = this.state;
@@ -63,6 +64,7 @@ class Screen extends DCLogic {
       I,
       ai: this.aiVals(ai, 'Message your assistant'),
       stack: members.map((p, i) => ({ ini: p.ini, name: p.name, av: p.av, ml: i === 0 ? '0' : '-8px' })),
+      infoOpen: st.infoOpen, toggleInfo: () => this.setState({ infoOpen: !st.infoOpen }), closeInfo: () => this.setState({ infoOpen: false }),
       pin: () => this.toast('Pinned prompt stays at the top of the channel'),
       bell: () => this.toast('You’ll get a note when parents post here'),
       msgs, privs, members,

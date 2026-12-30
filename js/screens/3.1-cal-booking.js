@@ -2,7 +2,7 @@
 import { DCLogic, mount, ICONS } from '../app.js';
 
 class Screen extends DCLogic {
-  constructor(p){ super(p); this.state = { step:1, client:'dana', type:null, mode:'video', brief:true, slot:null, daytime:false, invite:true, prep:true, booked:false, q:'', c0:'dana', aiOpen:false, aiPick:null, aiToast:null }; }
+  constructor(p){ super(p); this.state = { step:1, client:'dana', type:null, mode:'video', brief:true, slot:null, daytime:false, invite:true, prep:true, booked:false, q:'', c0:'dana', added:[], ncOpen:false, ncName:'', ncEmail:'', ncProg:'map', aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;
     const ROSE = '#B23A62';
@@ -19,6 +19,9 @@ class Screen extends DCLogic {
       { id:'tasha', pr:'her', ini:'TR', name:'Tasha Reid', first:'Tasha', email:'tasha.reid@gmail.com', program:'After Bedtime alum', tags:['past client','after 8 PM'], total:8, done:8, evening:true, goal:'One night out a month', pct:100, note:'Finished Oct 30 with three months of nights out. Still active in #after-bedtime.', fu:'3-month check-in', fuSub:'Jan 15', over:false, av:'#F8E1E7' },
       { id:'faisal', pr:'his', ini:'FK', name:'Faisal Karimi', first:'Faisal', email:'faisal.karimi@fastmail.com', program:'After Bedtime alum', tags:['past client','after 8:30 PM'], total:8, done:8, evening:true, goal:'Phone-free evening walks', pct:100, note:'Asked about starting Plot Twist in January. Walks are still 4 nights a week.', fu:'Send Plot Twist info', fuSub:'Jan 8', over:false, av:'#EEF3FC' }
     ];
+    // clients Remi adds here, mid-booking, join the list (and get a first session as intake)
+    const PROGS = { map:['The Map Room', 4], bed:['After Bedtime', 8], slow:['Slow Burn Reset', 4], table:['Table for One', 4], plot:['Plot Twist', 12] };
+    C.push(...st.added);
     const T = [
       { id:'coach', title:'1:1 coaching', min:60, desc:'Deep work on your goal, with a fresh quest at the end', ...I.usersThree, tint:'#BBD3A0', tile:'#F1F6EA', where:null },
       { id:'quick', title:'Quick check-in', min:20, desc:'A short video catch-up to keep momentum between sessions', ...I.lightning, tint:'#B9CCF2', tile:'#EEF3FC', where:'Video call' },
@@ -132,7 +135,23 @@ class Screen extends DCLogic {
       stepTitle: TITLES[step][0], stepSub: TITLES[step][1],
       trail, trailW: (booked ? 75 : (step - 1) / 3 * 75) + '%',
       cl, goalOff: (113.1 - 113.1 * cl.pct / 100).toFixed(1), firstName: cl.first, openProfile: 'Open ' + cl.first + '’s profile', email: cl.email,
-      onQ: (e) => this.setState({ q: e.target.value }), clients, noClients: list.length === 0,
+      onQ: (e) => this.setState({ q: e.target.value }), clients, noClients: list.length === 0, query: st.q || '',
+      ncOpen: st.ncOpen, ncClosed: !st.ncOpen, ncName: st.ncName, ncEmail: st.ncEmail,
+      openNew: () => this.setState({ ncOpen: true, ncName: st.ncName || (list.length === 0 ? (st.q || '').trim() : '') }),
+      closeNew: () => this.setState({ ncOpen: false }),
+      onNcName: (e) => this.setState({ ncName: e.target.value }), onNcEmail: (e) => this.setState({ ncEmail: e.target.value }),
+      ncProgs: Object.keys(PROGS).map(k => { const on = st.ncProg === k; return { label: PROGS[k][0], pressed: String(on), bg: on ? '#2F3D2E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#2F3D2E', bd: on ? '#2F3D2E' : '#E1E8DA', pick: () => this.setState({ ncProg: k }) }; }),
+      ncReady: !!st.ncName.trim() && /.+@.+\..+/.test(st.ncEmail.trim()),
+      ncHint: !st.ncName.trim() ? 'Add a name to continue' : (/.+@.+\..+/.test(st.ncEmail.trim()) ? 'The invite goes to this email' : 'Add an email for the invite'),
+      saveNew: () => {
+        const name = st.ncName.trim(), email = st.ncEmail.trim();
+        if (!name || !/.+@.+\..+/.test(email)) return;
+        const parts = name.split(/\s+/), [prog, total] = PROGS[st.ncProg];
+        const id = 'new' + (st.added.length + 1);
+        const c = { id, pr:'their', ini: (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase(), name, first: parts[0], email, program: prog, tags:['new client','first session'], total, done:0, evening:false, goal:'Set at the first session', pct:0, note:'New client. The first session is intake: goals, an energy map and a first Micro quest.', fu:'Welcome email', fuSub:'Goes out with the invite', over:false, av:'#E8F0DD' };
+        this.setState({ added: [...st.added, c], client: id, slot: null, ncOpen: false, ncName: '', ncEmail: '', q: '' });
+        this.toast(parts[0] + ' added to your clients');
+      },
       types, briefOn: st.brief, briefBg: st.brief ? '#4F6B35' : '#D3DCC8', briefLeft: st.brief ? '23px' : '3px', toggleBrief: () => this.setState({ brief: !st.brief }),
       eveningFlag: flag, noEvening: !flag, dayLabel: st.daytime ? 'Back to evenings only' : 'Show daytime too', toggleDay: () => this.setState({ daytime: !st.daytime }),
       dayShade: showDay ? '0%' : pos(19), days, axis,

@@ -2,12 +2,13 @@
 // Each screen is a class (js/screens/*.js) that holds its state and returns the values
 // its markup needs from renderVals(). The markup itself sits in the page's
 // <script type="text/x-template" id="screen"> block and is rendered with Vue.
-import { createApp, reactive, watchEffect, markRaw } from './vendor/vue.esm-browser.prod.js';
+import { createApp, reactive, watch, watchEffect, markRaw } from './vendor/vue.esm-browser.prod.js';
 import { ICON_DATA } from './icons.js';
 import { FrostIcon, iconDefs } from './components/frost-icon.js';
 import { AppSidebar } from './components/sidebar.js';
 import { AiAssistant } from './components/assistant.js';
-import { TodayCard, TodayButton, TodayDrawer } from './components/today.js';
+import { TodayCard, TodayButton, TodayDrawer, today } from './components/today.js';
+import { DevicePreview } from './components/device-preview.js';
 
 // Icons with the clip-path id the frosted style needs.
 export const ICONS = markRaw(Object.fromEntries(
@@ -20,13 +21,32 @@ const TOAST_MS = 2600;
 export class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }
 
+  // State keys that open a panel, sheet or popover. Only one of these is open at a time.
+  get overlayKeys() { return ['aiOpen']; }
+
   setState(patch, done) {
     const next = typeof patch === 'function' ? patch(this.state, this.props) : patch;
-    if (next) Object.assign(this.state, next);
+    if (next) {
+      const keys = this.overlayKeys;
+      // a new pick starts from that suggestion's own text
+      if ('aiPick' in next && !('aiText' in next)) next.aiText = null;
+      const opened = keys.filter(k => next[k] && !this.state[k]);
+      if (opened.length) {
+        for (const k of keys) if (!(k in next)) next[k] = typeof this.state[k] === 'boolean' ? false : null;
+        today.open = false;
+      }
+      Object.assign(this.state, next);
+    }
     if (done) queueMicrotask(done);
   }
 
   // Short confirmation pill at the bottom of the screen.
+  closeOverlays() {
+    const patch = {};
+    for (const k of this.overlayKeys) if (this.state[k]) patch[k] = typeof this.state[k] === 'boolean' ? false : null;
+    if (Object.keys(patch).length) Object.assign(this.state, patch);
+  }
+
   toast(msg) {
     this.setState({ aiToast: msg });
     clearTimeout(this._t);
@@ -37,20 +57,31 @@ export class DCLogic {
   aiVals(items, placeholder) {
     const st = this.state;
     const pick = st.aiPick;
-    const cur = pick == null ? null : items[pick];
+    // 'own' is a message Remi writes herself in the box at the bottom of the panel.
+    const own = { kind: 'Your message', draft: '', action: 'Send', done: 'Sent' };
+    const cur = pick == null ? null : pick === 'own' ? own : items[pick];
+    // Every draft is editable: what Remi types replaces the suggestion until she picks another one.
+    const text = st.aiText != null ? st.aiText : (cur ? cur.draft : '');
     return {
       open: !!st.aiOpen,
       closed: !st.aiOpen,
       btnLabel: st.aiOpen ? 'Close chat' : 'Chat with your assistant',
       toggle: () => this.setState({ aiOpen: !st.aiOpen, aiPick: null }),
-      items: items.map((s, i) => ({ label: s.label, bg: i === pick ? '#EDF2E2' : '#FFFFFF', pick: () => this.setState({ aiPick: i }) })),
+      items: items.map((s, i) => ({ label: s.label, on: i === pick, bg: i === pick ? '#EDF2E2' : '#FFFFFF', pick: () => this.setState({ aiPick: i }) })),
       hasDraft: !!cur,
       kind: cur ? cur.kind : '',
-      draft: cur ? cur.draft : '',
+      draft: text,
+      edited: st.aiText != null && !!cur && pick !== 'own' && st.aiText !== cur.draft,
+      empty: !text.trim(),
+      onDraft: (e) => this.setState({ aiText: e.target.value }),
+      writeOwn: (t) => this.setState({ aiPick: 'own', aiText: t || '' }),
       sendLabel: cur ? (cur.action || 'Send') : 'Send',
       clear: () => this.setState({ aiPick: null }),
-      send: () => { this.setState({ aiOpen: false, aiPick: null }); this.toast(cur ? cur.done : 'Done'); },
-      placeholder,
+      send: () => {
+        if (!text.trim()) { this.toast('Type a message first'); return; }
+        this.setState({ aiOpen: false, aiPick: null }); this.toast(cur ? cur.done : 'Done');
+      },
+      placeholder: 'Or write your own message',
       toast: !!st.aiToast,
       toastText: st.aiToast || '',
     };
@@ -110,6 +141,10 @@ export function mount(Screen) {
     Object.assign(vals, next);
   });
 
+  // One overlay at a time: opening the shortlist closes the screen's panels, and Esc closes them.
+  watch(() => today.open, open => { if (open) screen.closeOverlays(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') screen.closeOverlays(); });
+
   document.body.insertAdjacentHTML('afterbegin', iconDefs(Object.keys(ICONS).map(n => [n, ICONS[n].m])));
 
   createApp({ template: '#screen', data: () => vals, unmounted: () => clearTimeout(screen._t) })
@@ -119,5 +154,6 @@ export function mount(Screen) {
     .component('today-card', TodayCard)
     .component('today-button', TodayButton)
     .component('today-drawer', TodayDrawer)
+    .component('device-preview', DevicePreview)
     .mount('#app');
 }

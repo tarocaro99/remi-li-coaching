@@ -137,7 +137,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   [data-layer="stat"]{padding:14px 16px!important}
   [data-layer="stat"] .h.num{font-size:26px!important}
   [data-layer="stat"] svg[width="58"]{width:46px;height:46px}
-  [data-layer="stat"] [aria-label="Last 8 weeks"]{display:none!important}
 
   /* client table becomes a list of client cards */
   [data-layer="client table"]>div:first-child{flex-direction:column;align-items:stretch!important;padding:12px!important}
@@ -199,7 +198,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .comm-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
   .comm-left,.comm-right,.comm-feed{display:flex!important;flex-direction:column}
   .comm-right{grid-column:auto;align-items:stretch!important}
-  [data-layer="members online"]{display:none!important}
   /* channels become a swipeable row of pills */
   [data-layer="channels card"]{flex-direction:row!important;overflow-x:auto;scrollbar-width:none;padding:8px!important;gap:6px!important;border-radius:999px!important;margin:0 -4px}
   [data-layer="channels card"]>h2{display:none}
@@ -216,7 +214,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   main>header:has(.chan-actions) h1.h{font-size:24px!important}
   main>header:has(.chan-actions) .sub{font-size:13px!important}
   .chan-actions{gap:8px!important;margin-left:auto}
-  .chan-actions [data-layer="member stack"]{display:none!important}
   .chan-body{padding:0 0 0!important;gap:0!important}
   [data-layer="channel info panel"]{display:none!important}
   [data-layer="thread"]{border-radius:20px 20px 0 0!important;border-bottom:0!important}
@@ -228,7 +225,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   [data-layer="composer"]>div:last-child{align-items:flex-end!important}
   [data-layer="composer"] [data-layer="privacy toggle"] .btn{padding:5px 9px!important}
   /* the assistant button would cover the Post button here, so it moves up to the header row */
-  main:has([data-layer="composer"]) .fab{bottom:auto!important;top:calc(64px + 14px)!important;width:44px!important;height:44px!important;right:12px!important;display:none!important}
 
   /* ---------- cal #3: day view on top, the brief or wrap-up underneath ---------- */
   main>header:has(.cal-actions) .sub{font-size:14px!important}
@@ -280,7 +276,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   [data-layer="review card"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   .brief-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
   [data-layer="booking step card"]>div:last-child{padding:12px 16px!important}
-  .book-hint{display:none}
   [data-layer="booking success"]{padding:24px 18px!important}
   [data-layer="booking success"] h2{font-size:23px!important}
   .next-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding-left:24px}
@@ -301,7 +296,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .today-drawer{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0!important;padding-bottom:var(--sb);animation-name:sheetUp!important}
   .today-drawer>div:first-child{padding:18px 16px 12px!important}
   .today-drawer>.scroll{padding:12px 16px 16px!important}
-  .today-drawer .scroll>div:last-child>div:first-child>span:last-child{display:none}
 
   /* ---------- details ---------- */
   /* sideways scrollers fade at the edge, so a cut-off chip reads as "more this way" */
@@ -309,7 +303,6 @@ html[data-device="android"]{--st:36px;--sb:24px}
   /* a lone primary action fills the row instead of floating at the right */
   main>header [data-layer="post-comm"]{flex:1;justify-content:center;margin-left:0!important}
   /* booking is a focused flow; the assistant button would sit on top of Continue */
-  main:has([data-layer="step trail"]) .fab{display:none!important}
 }
 
 /* touch screens: hover effects would stick after a tap */
@@ -340,11 +333,9 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .prof-cols,.prof-cols>div{gap:20px!important}
 
   /* clients: one action per row, and each client card shows only what Remi acts on */
-  main>header .add-client{display:none!important}
   main>header .btn-ink{flex:1;justify-content:center}
   [data-layer="needs you today"]>[data-layer="priority item"]{padding:18px 18px!important}
   [data-layer="stat"]{padding:18px!important}
-  [data-layer="stat"] svg[width="58"]{display:none}
   .crm-row{grid-template-areas:"client status" "next fu" "goal goal"!important;grid-template-columns:minmax(0,1fr) auto!important;gap:14px 16px!important;padding:18px!important}
   .crm-row>span:nth-child(1) span[style*="text-overflow"]{display:none!important}
   .crm-row>span:nth-child(2),.crm-row>span:nth-child(4),.crm-row>span:nth-child(6){display:none!important}
@@ -353,18 +344,93 @@ html[data-device="android"]{--st:36px;--sb:24px}
   .crm-row>span:nth-child(5)>span:last-child,.crm-row>span:nth-child(9)>span:last-child{display:none}
 
   /* profile: name, program and actions up top; contact lives behind Message */
-  [data-layer="profile hero"]>div:first-child>div>div:last-child{display:none!important}
   [data-layer="profile hero"]{padding:20px!important}
   [data-layer="goal and progress"],[data-layer="energy check-ins"],[data-layer="next session"],[data-layer="follow-up due"],[data-layer="tasks"]{padding:20px!important}
 
   /* community: the feed first; side stats stay on desktop */
-  [data-layer="this week card"],[data-layer="upcoming card"]{display:none!important}
   [data-layer="member post"],[data-layer="pinned announcement"],[data-layer="announcement post"]{padding:18px!important;gap:12px!important}
 
   /* calendar: arrows and the date are enough to move around; no legend in day view */
-  .cal-actions>button{display:none!important}
-  [data-layer="week grid"]:not(.wk) [data-layer="legend"]{display:none!important}
 
   /* booking: the summary repeats the review step, so phones skip it */
-  .book-grid [data-layer="booking summary"]{display:none!important}
 }
+
+/* ============ fixes, 2026-12-29 QA pass ============ */
+@media (max-width:767px){
+  /* calendar: Book a session always gets its own full-width row, so it never gets squeezed */
+  .cal-actions>[data-layer="book-cal"]{flex:1 1 60%!important}
+
+  /* assistant: once a draft is open, only the picked suggestion stays, so Send is in view */
+  [data-layer="assistant panel"].has-draft .ai-option:not(.on){display:none!important}
+  [data-layer="assistant panel"] .ai-draft-actions{position:sticky;bottom:-18px;margin:0 -14px -12px;padding:10px 14px 12px;background:#FBFCFA;border-radius:0 0 14px 14px}
+
+  /* channel: reactions and Reply are easier to tap, with a 44px touch area */
+  [data-layer="message"] .btn{min-height:34px;padding-top:6px!important;padding-bottom:6px!important;position:relative}
+  [data-layer="message"] .btn::after{content:"";position:absolute;inset:-5px -2px}
+  /* the confirmation sits under the header here, clear of the composer */
+  main:has([data-layer="composer"]) .pop.glass[style*="translateX(-50%)"]{bottom:auto!important;top:calc(var(--st) + 66px)!important}
+}
+
+/* phones held sideways (tablet width, phone height): the page scrolls, and the channel
+   and calendar each get a full screen height instead of a sliver */
+@media (min-width:768px) and (max-width:1179px) and (max-height:520px){
+  main{overflow-y:auto!important;overflow-x:hidden}
+  main>header{padding-top:12px!important;padding-bottom:8px!important}
+  .chan-body{flex:none!important;height:calc(100dvh - 16px);padding-bottom:12px!important}
+  .cal-body{flex:none!important;overflow:visible!important}
+  .cal-body>[data-layer="week grid"]{height:calc(100dvh - 24px)!important;min-height:0!important}
+  .fab{position:fixed!important}
+  [data-layer="assistant panel"]{position:fixed!important;bottom:88px!important;max-height:calc(100dvh - 104px);overflow:auto}
+  .side{overflow-y:auto!important}
+}
+
+/* small laptops (1180 to 1365): a little more room for the calendar week and the cards */
+@media (min-width:1180px) and (max-width:1365px){
+  [data-layer="event side panel"]{width:300px!important}
+  .cal-body{gap:12px!important}
+  [data-layer="week grid"] button.in{padding:5px 6px!important}
+  [data-layer="week grid"] button.in>span:first-child>span:first-child{white-space:normal!important;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .comm-grid{grid-template-columns:210px minmax(0,1fr) 260px!important;gap:16px!important}
+  .book-clients{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
+/* booking: the new client form stacks on phones */
+@media (max-width:767px){
+  .nc-fields{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="new client option"]{min-height:0!important}
+}
+
+/* ============ every desktop feature on every screen size (2026-12-29) ============ */
+.chan-info-btn,.info-sheet-head{display:none!important}
+@media (max-width:979px){
+  /* channel info (quest, activity, members) opens as a sheet from the header button */
+  .chan-info-btn{display:inline-flex!important}
+  [data-layer="channel info panel"].open{display:flex!important;position:fixed!important;z-index:62;top:0;right:0;bottom:0;width:min(380px,100%)!important;padding:18px 16px calc(24px + var(--sb))!important;background:#FBFCFA;box-shadow:-20px 0 40px -20px rgba(31,40,33,.35);animation:sheetUp .3s ease both}
+  [data-layer="channel info panel"].open .info-sheet-head{display:flex!important;justify-content:space-between;align-items:center;flex:none}
+  .info-scrim{position:fixed;inset:0;z-index:61;background:rgba(31,40,33,.28)}
+}
+@media (max-width:767px){
+  [data-layer="channel info panel"].open{top:auto;left:0;width:auto!important;max-height:calc(100dvh - var(--st) - 24px);border-radius:24px 24px 0 0}
+  /* channel: the member stack shrinks; the assistant floats above the composer */
+  .chan-actions [data-layer="member stack"]{display:none!important}
+  main:has([data-layer="composer"]) .fab{display:inline-flex!important;width:44px!important;height:44px!important;right:14px!important;bottom:calc(var(--tab) + 186px)!important}
+
+  /* clients: Add client sits beside Book a session */
+  main>header .add-client{flex:none;padding-left:14px!important;padding-right:14px!important}
+  /* stats: one per row, so each keeps its chart without squeezing the label */
+  [data-layer="stats"]{grid-template-columns:minmax(0,1fr)!important}
+  [data-layer="stats"]>[data-layer="stat"]{border-left:0!important;padding:14px 18px!important}
+  [data-layer="stats"]>[data-layer="stat"]+[data-layer="stat"]{border-top:1px solid rgba(47,61,46,.08)}
+  [data-layer="stat"] svg[width="58"]{width:46px;height:46px}
+
+  /* club: the side cards become a swipeable row under the channels */
+  .comm-left{order:0}.comm-right{order:1}.comm-feed{order:2}
+  .comm-right{flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;gap:12px!important}
+  .comm-right>*{flex:0 0 78%!important;scroll-snap-align:start}
+
+  /* calendar: Today and the arrows share a row */
+  .cal-actions>button{padding-left:12px!important;padding-right:12px!important}
+}
+
+/* Remi's menu drops down from the photo in the phone top bar */
+@media (max-width:767px){ .remi-menu{bottom:auto;top:calc(100% + 8px);left:auto;right:0} }

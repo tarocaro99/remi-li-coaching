@@ -41,6 +41,8 @@
 </template>
 <span style="margin-left:-8px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F2F5EE;box-shadow:0 0 0 2px #FFFFFF">+2</span>
 </div>
+<!-- smaller screens: the channel info panel opens as a sheet from here -->
+<button @click="toggleInfo" class="btn btn-soft chan-info-btn" :aria-expanded="String(infoOpen)" aria-label="Channel info: quest, activity and members" style="padding:9px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.usersThree" tint="#BBD3A0" front="#2F3D2E" /></svg></button>
 <button @click="pin" class="btn btn-soft">Pinned</button>
 <button @click="bell" class="btn btn-soft" aria-label="Channel notifications" style="padding:9px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256" style="flex:none"><frost-icon :ic="I.bell" tint="#F4B9CA" front="#2F3D2E" /></svg></button>
 </div>
@@ -112,8 +114,10 @@
 </section>
 
 <!-- comm channel #2.1: channel info panel -->
-<aside class="scroll" data-layer="channel info panel" style="width:320px;flex:none;display:flex;flex-direction:column;gap:14px;padding:2px 4px 84px 2px">
+<template v-if="infoOpen"><div class="info-scrim" @click="closeInfo" aria-hidden="true"></div></template>
+<aside class="scroll" :class="{ open: infoOpen }" data-layer="channel info panel" style="width:320px;flex:none;display:flex;flex-direction:column;gap:14px;padding:2px 4px 84px 2px">
 
+<div class="info-sheet-head"><span class="sub" style="font-weight:600;font-size:17px">Channel info</span><button @click="closeInfo" class="btn" aria-label="Close channel info" style="padding:6px;background:transparent"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 256 256"><path :d="I.x.f" fill="#2F3D2E" /></svg></button></div>
 <!-- comm channel #2.1: quest drop card -->
 <div class="card in" data-layer="quest drop card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
 <span class="sub" style="font-size:14px;font-weight:600;color:#4F6B35">This week’s quest</span>

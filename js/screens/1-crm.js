@@ -2,6 +2,7 @@
 import { DCLogic, mount, ICONS } from '../app.js';
 
 class Screen extends DCLogic {
+  get overlayKeys() { return ['aiOpen', 'sel', 'add', 'bell']; }
   constructor(p){ super(p); this.state = { filter:'all', q:'', sel:null, bell:false, read:false, add:false, nf:{ name:'', email:'', phone:'', prog:'map', src:'' }, added:[], msgFor:null, aiOpen:false, aiPick:null, aiToast:null }; }
   renderVals() {
     const I = ICONS;

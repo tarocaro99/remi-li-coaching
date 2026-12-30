@@ -1,3 +1,4 @@
+import { device } from './device-preview.js';
 // Left sidebar: logo, the three tabs, next session, today's shortlist, Remi's card and the Uare.ai credit.
 // <app-sidebar active="crm|comm|cal"></app-sidebar>
 
@@ -14,6 +15,15 @@ const IDLE = { background: 'transparent', color: '#2F3D2E', fontWeight: 500 };
 
 export const AppSidebar = {
   props: { active: String },
+  data: () => ({ menu: false, canMobile: window.top === window.self }),
+  mounted() {
+    this._close = () => { this.menu = false; };
+    document.addEventListener('click', this._close);
+    this._key = e => { if (e.key === 'Escape') this.menu = false; };
+    document.addEventListener('keydown', this._key);
+  },
+  unmounted() { document.removeEventListener('click', this._close); document.removeEventListener('keydown', this._key); },
+  methods: { openMobile() { this.menu = false; device.open = true; } },
   computed: {
     // Community gets the lotus painting, the other tabs the misty mountains.
     art() { return this.active === 'comm' ? 'side-lotus.png' : 'side-mountains.png'; },
@@ -47,11 +57,18 @@ export const AppSidebar = {
 <div class="side-foot" style="position:relative;margin-top:auto;display:flex;flex-direction:column;gap:10px">
 <today-button :I="$root.I"></today-button>
 <today-drawer :I="$root.I"></today-drawer>
-<!-- Remi's card: opens the design system (0-design-system.html) -->
-<a href="0-design-system.html" :aria-current="active === 'ds' ? 'page' : null" aria-label="Remi Li, Pro plan. Open the design system" title="Design system" class="glass" data-layer="remi card" :style="active === 'ds' ? 'box-shadow:0 0 0 2px #2F3D2E' : ''" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;text-decoration:none;color:inherit">
+<!-- Remi's card: a small menu with the design system and, on desktop, the mobile layout (js/components/device-preview.js) -->
+<div class="remi-wrap" style="position:relative">
+<button type="button" @click.stop="menu = !menu" :aria-expanded="String(menu)" aria-haspopup="menu" aria-label="Remi Li, Pro plan. Open menu" class="glass" data-layer="remi card" :style="active === 'ds' ? 'box-shadow:0 0 0 2px #2F3D2E' : ''" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;color:inherit;width:100%;box-sizing:border-box;border:0;font:inherit;text-align:left;cursor:pointer">
 <img src="assets/remi.jpg" alt="" width="36" height="36" data-layer="remi photo" style="width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none">
 <span class="remi-text" style="display:flex;flex-direction:column;flex:1"><span style="font-size:13px;font-weight:600">Remi Li</span><span style="font-size:13px;color:#5E6B58">Pro plan</span></span>
-</a>
+</button>
+<div v-if="menu" class="glass pop remi-menu" role="menu" data-layer="remi menu" @click.stop>
+<a role="menuitem" href="0-design-system.html" :aria-current="active === 'ds' ? 'page' : null"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 256 256"><frost-icon :ic="$root.I.sparkle" tint="#F4B9CA" front="#2F3D2E" /></svg>Design system</a>
+<button v-if="canMobile" role="menuitem" type="button" class="remi-mobile" @click="openMobile"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F3D2E" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Mobile layout</button>
+</div>
+</div>
+<device-preview></device-preview>
 <span class="side-credit" data-layer="uare ai credit" style="display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;color:#5E6B58">Powered by<svg data-layer="uare ai logo" role="img" aria-label="Uare.ai" width="84" height="18" viewBox="0 0 172 36"><g fill="#141414"><circle cx="18" cy="18" r="18" /><rect x="40" y="0" width="58" height="36" rx="18" /><circle cx="120" cy="18" r="18" /><rect x="142" y="0" width="30" height="36" rx="15" /></g><g fill="#FFFFFF" font-family="'Prata',Georgia,serif" text-anchor="middle"><text x="18" y="24.5" font-size="19" font-style="italic">u</text><text x="69" y="24" font-size="17">are</text><circle cx="120" cy="18" r="3.2" /><text x="157" y="24" font-size="17">ai</text></g></svg></span>
 </div>
 </aside>`,
